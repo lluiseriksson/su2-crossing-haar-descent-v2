@@ -2,7 +2,7 @@
 
 - **Lean 4.36.0 standalone zero-Mathlib (`Init.Grind.Ring` only):**
   - `lean/Su2CrossingDescent.lean` compiles cleanly with `lean -DwarningAsError=true` (`0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`).
-  - `lean/AuditAxioms.lean` audits all **32** theorems; every theorem depends strictly on `[propext, Classical.choice, Quot.sound]`.
+  - `lean/AuditAxioms.lean` audits all **33** theorems; every theorem depends strictly on `[propext, Classical.choice, Quot.sound]`.
 - **AST Zero-Float Exact Python/SymPy Verification:**
   - `src/ast_zero_float_audit.py`: `0` floating-point literals, calls, or forbidden libraries across `src/exact_verify.py` and `tests/test_su2_crossing_descent.py`.
   - `src/exact_verify.py`: `6/6` exact symbolic/rational suites verified, writing `data/exact_witnesses.json`.

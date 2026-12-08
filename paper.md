@@ -4,6 +4,6 @@
 - **Canonical URL:** https://airr.science/papers/ARR-2026-5V5K6T6DQT9J8SY6/
 - **Repository (MIT):** https://github.com/lluiseriksson/su2-crossing-haar-descent-v2
 - **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden · `editor@airr.science`)
-- **Formalization:** Standalone zero-Mathlib Lean 4.36.0 (`32` audited theorems, `0 sorry`, `[propext, Classical.choice, Quot.sound]`) + AST-audited zero-float SymPy/Python (`6` suites, `8/8` `pytest -W error`).
+- **Formalization:** Standalone zero-Mathlib Lean 4.36.0 (`33` audited theorems, `0 sorry`, `[propext, Classical.choice, Quot.sound]`) + AST-audited zero-float SymPy/Python (`6` suites, `8/8` `pytest -W error`).
 
 The full manuscript is provided in `paper.pdf` (compiled from `paper.tex` and `references.bib`).

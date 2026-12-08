@@ -22,6 +22,7 @@ import Su2CrossingDescent
 #print axioms Su2CrossingDescent.discrepancy_in_physical_coords
 #print axioms Su2CrossingDescent.discrepancy_vanishes_at_center
 #print axioms Su2CrossingDescent.dhk_outer_vertex_gauge_invariant
+#print axioms Su2CrossingDescent.wqRev_outer_vertex_gauge_iff
 #print axioms Su2CrossingDescent.witness_W3_discrepancy_and_outer_gauge_break
 #print axioms Su2CrossingDescent.haarQuad_moment_axioms
 #print axioms Su2CrossingDescent.symplectic_haar_lemma

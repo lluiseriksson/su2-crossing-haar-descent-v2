@@ -25,7 +25,7 @@ jobs:
           LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean > audit_axioms.log
           cat audit_axioms.log
           ! grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" audit_axioms.log
-          test "$(grep -c 'depends on axioms' audit_axioms.log)" -eq 32
+          test "$(grep -c 'depends on axioms' audit_axioms.log)" -eq 33
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5

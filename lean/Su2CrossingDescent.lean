@@ -858,6 +858,94 @@ theorem dhk_outer_vertex_gauge_invariant (h1 h2 h3 h4 alpha beta : Quat F) (a : 
     grind
   exact ⟨hW4, hWdhk, hCdhk⟩
 
+omit [IsCharP F 0] in
+private theorem quat_conj_conj (x : Quat F) : x.conj.conj = x := by
+  cases x; simp [Quat.conj]; grind
+
+omit [IsCharP F 0] in
+private theorem quat_mul_assoc (x y z : Quat F) :
+    Quat.mul (Quat.mul x y) z = Quat.mul x (Quat.mul y z) :=
+  (quat_ring_laws x y z).1
+
+omit [IsCharP F 0] in
+private theorem wqRev_outerGauge_formula (h1 h2 h3 h4 alpha beta : Quat F) (a : FourEdge F)
+    (hh1 : IsUnit h1) (hh2 : IsUnit h2) :
+    WqRev (outerGaugeAlpha h1 h4 alpha) (outerGaugeBeta h2 h3 beta) (outerGaugeEdges h1 h2 h3 h4 a) =
+    (Quat.mul (Quat.mul (Quat.mul (Quat.mul (Quat.mul h4.conj h3) beta) (rQuot a).1)
+                        (Quat.mul h4.conj h3))
+              (Quat.mul (rQuot a).2.conj alpha.conj)).tr2 := by
+  simp only [WqRev, rQuot, outerGaugeEdges, outerGaugeAlpha, outerGaugeBeta]
+  have hL : Quat.mul (Quat.mul (Quat.mul h3 beta) h2.conj) (Quat.mul (Quat.mul h2 a.a2) (Quat.mul h4 a.a4).conj) =
+            Quat.mul (Quat.mul (Quat.mul h3 beta) (Quat.mul a.a2 a.a4.conj)) h4.conj := by
+    rw [(quat_ring_laws h4 a.a4 a.a4).2.2.2.1]
+    rw [← quat_mul_assoc (Quat.mul h2 a.a2) a.a4.conj h4.conj]
+    rw [← quat_mul_assoc (Quat.mul (Quat.mul h3 beta) h2.conj) (Quat.mul (Quat.mul h2 a.a2) a.a4.conj) h4.conj]
+    congr 1
+    rw [quat_mul_assoc (Quat.mul h3 beta) h2.conj (Quat.mul (Quat.mul h2 a.a2) a.a4.conj)]
+    rw [← quat_mul_assoc h2.conj (Quat.mul h2 a.a2) a.a4.conj]
+    rw [conj_mul_cancel_left hh2]
+  have hR : Quat.mul (Quat.mul (Quat.mul h1 a.a1) (Quat.mul h3 a.a3).conj).conj
+                     (Quat.mul (Quat.mul h4 alpha) h1.conj).conj =
+            Quat.mul (Quat.mul h3 (Quat.mul (Quat.mul a.a1 a.a3.conj).conj alpha.conj)) h4.conj := by
+    rw [(quat_ring_laws (Quat.mul h1 a.a1) (Quat.mul h3 a.a3).conj a.a1).2.2.2.1]
+    rw [(quat_ring_laws (Quat.mul h4 alpha) h1.conj alpha).2.2.2.1]
+    rw [(quat_ring_laws h1 a.a1 a.a1).2.2.2.1]
+    rw [(quat_ring_laws h4 alpha alpha).2.2.2.1]
+    rw [quat_conj_conj (Quat.mul h3 a.a3), quat_conj_conj h1]
+    have hca : (Quat.mul a.a1 a.a3.conj).conj = Quat.mul a.a3 a.a1.conj := by
+      rw [(quat_ring_laws a.a1 a.a3.conj a.a1).2.2.2.1, quat_conj_conj a.a3]
+    rw [hca]
+    rw [quat_mul_assoc (Quat.mul h3 a.a3) (Quat.mul a.a1.conj h1.conj) (Quat.mul h1 (Quat.mul alpha.conj h4.conj))]
+    rw [quat_mul_assoc a.a1.conj h1.conj (Quat.mul h1 (Quat.mul alpha.conj h4.conj))]
+    rw [conj_mul_cancel_left hh1]
+    rw [← quat_mul_assoc a.a1.conj alpha.conj h4.conj]
+    rw [quat_mul_assoc h3 a.a3 (Quat.mul (Quat.mul a.a1.conj alpha.conj) h4.conj)]
+    rw [← quat_mul_assoc a.a3 (Quat.mul a.a1.conj alpha.conj) h4.conj]
+    rw [← quat_mul_assoc a.a3 a.a1.conj alpha.conj]
+    rw [← quat_mul_assoc h3 (Quat.mul (Quat.mul a.a3 a.a1.conj) alpha.conj) h4.conj]
+  rw [hL, hR]
+  let X := Quat.mul (Quat.mul h3 beta) (Quat.mul a.a2 a.a4.conj)
+  let Y := Quat.mul (Quat.mul a.a1 a.a3.conj).conj alpha.conj
+  change (Quat.mul (Quat.mul X h4.conj) (Quat.mul (Quat.mul h3 Y) h4.conj)).tr2 = _
+  rw [← quat_mul_assoc (Quat.mul X h4.conj) (Quat.mul h3 Y) h4.conj]
+  rw [(su2_trace_and_cayley_hamilton (Quat.mul (Quat.mul X h4.conj) (Quat.mul h3 Y)) h4.conj).1]
+  simp only [X, Y]
+  congr 1
+  simp only [quat_mul_assoc]
+
+/-- Theorem 22b: Outer-vertex gauge dichotomy for `W_{q,rev}`:
+    Setting `k := h4^* h3`, if `k ∈ {+I, -I}` then `W_{q,rev}` is strictly invariant for ALL `(alpha, beta, a)`;
+    conversely, invariance at `alpha = beta = a_i = I` forces `k.q1^2 + k.q2^2 + k.q3^2 = 0` (so `k = ±I` over `R`). -/
+theorem wqRev_outer_vertex_gauge_iff (h1 h2 h3 h4 alpha beta : Quat F) (a : FourEdge F)
+    (hh1 : IsUnit h1) (hh2 : IsUnit h2) (hh3 : IsUnit h3) (hh4 : IsUnit h4) :
+    let a' := outerGaugeEdges h1 h2 h3 h4 a
+    let al' := outerGaugeAlpha h1 h4 alpha
+    let be' := outerGaugeBeta h2 h3 beta
+    let k := Quat.mul h4.conj h3
+    ((k = Quat.one ∨ k = Quat.neg Quat.one) → WqRev al' be' a' = WqRev alpha beta a) ∧
+    (WqRev (outerGaugeAlpha h1 h4 Quat.one) (outerGaugeBeta h2 h3 Quat.one)
+           (outerGaugeEdges h1 h2 h3 h4 ⟨Quat.one, Quat.one, Quat.one, Quat.one⟩) = 1 →
+      k.q1 * k.q1 + k.q2 * k.q2 + k.q3 * k.q3 = 0) := by
+  dsimp only
+  refine ⟨?_, ?_⟩
+  · intro hk
+    rw [wqRev_outerGauge_formula h1 h2 h3 h4 alpha beta a hh1 hh2]
+    rcases hk with hpos | hneg
+    · rw [hpos]; simp only [WqRev]
+      cases beta; cases alpha; cases (rQuot a).1; cases (rQuot a).2
+      simp [Quat.mul, Quat.one, Quat.conj, Quat.tr2]; grind
+    · rw [hneg]; simp only [WqRev]
+      cases beta; cases alpha; cases (rQuot a).1; cases (rQuot a).2
+      simp [Quat.mul, Quat.one, Quat.neg, Quat.conj, Quat.tr2]; grind
+  · intro hinv
+    rw [wqRev_outerGauge_formula h1 h2 h3 h4 Quat.one Quat.one ⟨Quat.one, Quat.one, Quat.one, Quat.one⟩ hh1 hh2] at hinv
+    have hkunit : IsUnit (Quat.mul h4.conj h3) :=
+      (su2_group_laws (su2_group_laws hh4 hh4).2.2.2 hh3).2.2.1
+    cases h : Quat.mul h4.conj h3 with | mk q0 q1 q2 q3 =>
+    rw [h] at hinv hkunit
+    simp [IsUnit, Quat.normSq, rQuot, Quat.mul, Quat.one, Quat.conj, Quat.tr2] at hinv hkunit
+    grind
+
 /-- Theorem 23: Explicit Witness W3 — maximal pointwise discrepancy `C_q - C_DHK = -1` at `h = i sigma_1`
     and explicit outer-vertex gauge breaking `W_{q,rev}` shifted by `-32/25` under `h3 = (3/5, 4/5, 0, 0)`. -/
 theorem witness_W3_discrepancy_and_outer_gauge_break :
