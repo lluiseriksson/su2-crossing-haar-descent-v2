@@ -1,0 +1,34 @@
+import Su2CrossingDescent
+
+#print axioms Su2CrossingDescent.quat_toMat2_hom
+#print axioms Su2CrossingDescent.quat_ring_laws
+#print axioms Su2CrossingDescent.su2_group_laws
+#print axioms Su2CrossingDescent.su2_trace_and_cayley_hamilton
+#print axioms Su2CrossingDescent.pauli_normalization_and_orthogonality
+#print axioms Su2CrossingDescent.pauli_lie_brackets
+#print axioms Su2CrossingDescent.su2_fierz_scaled
+#print axioms Su2CrossingDescent.su2_fierz_normalizations
+#print axioms Su2CrossingDescent.psiChart_bijection
+#print axioms Su2CrossingDescent.three_tier_gauge_hierarchy
+#print axioms Su2CrossingDescent.wilson_word_descent
+#print axioms Su2CrossingDescent.compensated_flow_intertwining
+#print axioms Su2CrossingDescent.compensated_flow_commutation_and_group_law
+#print axioms Su2CrossingDescent.compensated_flow_preserves_su2
+#print axioms Su2CrossingDescent.first_derivative_descent
+#print axioms Su2CrossingDescent.mixed_derivative_descent
+#print axioms Su2CrossingDescent.witness_W4_gamma0_necessity
+#print axioms Su2CrossingDescent.opCq_pauli_closure
+#print axioms Su2CrossingDescent.opCdhk_pauli_closure
+#print axioms Su2CrossingDescent.discrepancy_in_physical_coords
+#print axioms Su2CrossingDescent.discrepancy_vanishes_at_center
+#print axioms Su2CrossingDescent.dhk_outer_vertex_gauge_invariant
+#print axioms Su2CrossingDescent.witness_W3_discrepancy_and_outer_gauge_break
+#print axioms Su2CrossingDescent.haarQuad_moment_axioms
+#print axioms Su2CrossingDescent.symplectic_haar_lemma
+#print axioms Su2CrossingDescent.orthogonal_collapse_Cdhk_given_quotient
+#print axioms Su2CrossingDescent.orthogonal_collapse_Cq_given_single_product
+#print axioms Su2CrossingDescent.two_petal_obstruction_Cq_collapse
+#print axioms Su2CrossingDescent.witness_W1_compensated_ward
+#print axioms Su2CrossingDescent.witness_W2_two_petal_contrast
+#print axioms Su2CrossingDescent.witness_single_product_ward_collapse
+#print axioms Su2CrossingDescent.geodesic_discrepancy_law

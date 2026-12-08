@@ -1,0 +1,648 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,left=2.55cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\su}{\mathfrak{su}(2)}
+\newcommand{\trtwo}{\mathrm{tr}_2}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+
+\title{\textbf{Self-Contained Haar and Differential Descent at an $\mathrm{SU}(2)$ Crossing:\\
+Gauge-Compensated Flows, the Exact $\mathcal{C}_q$--$\mathcal{C}_{\mathrm{DHK}}$ Obstruction,\\
+and a Four-Edge Ward Identity}}
+
+\author{Lluis Eriksson\\[0.3em]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{Version 2 --- December 8, 2026\\
+\small AIRR.SCIENCE Record \texttt{ARR-2026-5V5K6T6DQT9J8SY6} (superseding Version 1)}
+
+\begin{document}
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \put(22,125){\rotatebox{90}{\sffamily\bfseries\fontsize{14}{16}\selectfont\textcolor[rgb]{0.12,0.25,0.45}{AIRR.SCIENCE \textperiodcentered\ ARR-2026-5V5K6T6DQT9J8SY6 v2 [Mathematical Physics] 2026-12-08}}}%
+  }%
+}
+\maketitle
+
+\begin{abstract}
+Version~1 of this record (\texttt{ARR-2026-5V5K6T6DQT9J8SY6}) examined measure and differential descent from a four-edge $\mathrm{SU}(2)^4$ crossing chart to the two-coordinate quotient $r(a) = (a_2 a_4^{-1}, a_1 a_3^{-1})$, but relied on uncited external Lean imports, omitted the Pauli basis normalization and Ward-data definitions, mislabeled left-invariant generators as right-invariant, omitted $\gamma(0)=I$ and $L^1$ hypotheses, and left open whether the quotient-lifted compensated operator $C_q$ bridges to the ordinary-edge Driver--Hall--Kemp (DHK) operator $C_{\mathrm{DHK}}$ on two-petal Yang--Mills measures. Version~2 replaces all external proof dependencies with a completely self-contained analytic and formally verified development and resolves the $C_q$--$C_{\mathrm{DHK}}$ comparison completely. Fixing the explicit anti-Hermitian basis $X_k = \frac{i}{2}\sigma_k$ ($\mathrm{tr}_2(X_j X_k) = -\frac{1}{4}\delta_{jk}$, $[X_j, X_k] = -\varepsilon_{jkl} X_l$) and normalized trace $\mathrm{tr}_2 = \frac{1}{2}\mathrm{Tr}$, we construct the bijective three-tier gauge chart $\Psi(a) = (v_0, v_1, h, a_3) = (a_2 a_4^{-1}, a_1 a_3^{-1}, a_4 a_3^{-1}, a_3)$ separating physical $1$-vertex gauge symmetry $G_{\mathrm{phys}} = \mathrm{SU}(2)$ (quotient $\mathrm{SU}(2)^3$) from extended $2$-parameter symmetry $G_{\mathrm{ext}} = \mathrm{SU}(2)^2$ (quotient $\mathrm{SU}(2)^2$), with exact Haar pushforwards at every arrow and $L^1$ quotient integration. We prove that the gauge-compensated flows $T_{0,t}^{\gamma}, T_{1,s}^{\eta}$ intertwine with right multiplication on $\mathrm{SU}(2)^2$, commute on all of $\mathrm{SU}(2)^4$, preserve $\mu_H^{\otimes 4}$ on all of $\mathrm{SU}(2)^4$, and generate left-invariant descent for every $C^1$ observable when $\gamma(0)=I$ (with an explicit rational counterexample when $\gamma(0)\neq I$). From $\mu_H^{\otimes 4}$-invariance alone, we prove an unrestricted four-edge compensated-flow Ward identity for every $\Phi \in C^2(\mathrm{SU}(2)^4)$ with exact Pauli closure constants $(-\lambda^2/4, -\lambda^2/2)$ at scale $X_k^{(\lambda)} = \lambda X_k$ (hence $(-1/4, -1/2)$ at $\lambda = 1$), descending directly to $\mathrm{SU}(2)^2$ when $\Phi = \rho \circ r$. Finally, we prove the exact discrepancy law $C_q - C_{\mathrm{DHK}} = \mathrm{tr}_2(\beta v_0 h)\mathrm{tr}_2(\alpha v_1 h^{-1}) - \mathrm{tr}_2(\beta v_0)\mathrm{tr}_2(\alpha v_1) = -\frac{1}{2}(W_{q,\mathrm{rev}} - W_{\mathrm{DHK},\mathrm{rev}})$, an outer-vertex gauge dichotomy showing $W_{q,\mathrm{rev}}$ breaks outer-vertex gauge invariance outside the center $h_4^{-1}h_3 \in \{\pm I\}$, and an Orthogonal Collapse Theorem driven by the symplectic Haar identity $\int_{\mathrm{SU}(2)} g U g\, d\mu_H(g) = -\frac{1}{2} U^{-1}$: $C_{\mathrm{DHK}}$ integrates to $0$ against every quotient-factored density $\rho(r(a))$, whereas $C_q$ integrates to $0$ against every single-product density $f(\beta v_0 \alpha v_1)$ and against every two-petal class density $\rho_{\mathrm{YM}}(a) = f_1(a_3^{-1}\beta a_2) f_2(a_4^{-1}\alpha a_1)$ (collapsing the quotient heat-kernel Ward identity to $0=0$ while $\mathbb{E}_{\rho_{\mathrm{YM}}}[C_{\mathrm{DHK}}] = -\frac{3}{4}\mathbb{E}_{\rho_{\mathrm{YM}}}[W_4]$). All $32$ core algebraic, chart, flow, Fierz, discrepancy, outer-gauge, symplectic-Haar, collapse, and exact-witness theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (\code{-DwarningAsError=true}, $0$ \code{sorry}, axioms strictly within \code{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float Python/SymPy suite ($6$ suites, $8/8$ \code{pytest -W error}). No four-face heat-kernel area derivative, arbitrary-cellulation loop equation, or continuum Makeenko--Migdal theorem is claimed.
+\end{abstract}
+
+\noindent\textbf{Canonical Record:} \url{https://airr.science/papers/ARR-2026-5V5K6T6DQT9J8SY6/}\\
+\textbf{Repository (MIT):} \url{https://github.com/lluiseriksson/su2-crossing-haar-descent-v2} (tag \code{v1.0.0})
+
+\section{Introduction, Version~2 Upgrades, and Claim Boundary}
+
+\subsection{Context and Resolution of Version~1 Shortcomings}
+In two-dimensional Yang--Mills theory on the plane and compact surfaces, the Makeenko--Migdal loop equation relates an alternating variation of face areas around a transverse loop self-intersection to a local second-order differential operator on edge holonomies~\cite{makeenko1979,driver2017plane,driver2017compact,levy2017}. Companion records in the $\SU$ formalization sequence analyze finite-edge integration by parts and Casimir spectra~\cite{eriksson2026ibp}, two-coordinate crossing Ward hierarchies~\cite{eriksson2026ward}, extended-gauge crossing charts~\cite{eriksson2026extgauge}, trace--skein algebra~\cite{eriksson2026skein}, and exact two-dimensional Weyl/Migdal area laws~\cite{eriksson2026ym2d}. Version~1 of the present record (\texttt{ARR-2026-5V5K6T6DQT9J8SY6}) focused on the bridge between four-edge holonomies $a = (a_1, a_2, a_3, a_4) \in \SU^4$ and the two-coordinate quotient $r(a) = (a_2 a_4^{-1}, a_1 a_3^{-1}) \in \SU^2$.
+
+Critical audit of Version~1 revealed seven substantive mathematical and archival defects that Version~2 resolves completely:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Indeterminate Pauli normalization and missing definitions:} Version~1 asserted exact closure constants $(-1/4, -1/2)$ without stating the normalization of $\{X, Y, Z\}$ or defining $W_{4,\mathrm{dir}}$, $W_{4,\mathrm{rev}}$, or the Ward-data structures. Version~2 fixes $X_k = \frac{i}{2}\sigma_k$ explicitly in Section~\ref{sec:model}, proves the general $\lambda$-scaling law $(-\lambda^2/4, -\lambda^2/2)$ (Theorem~\ref{thm:fierz-scaled}), and gives explicit closed formulas for every resolution.
+\item \emph{Uncited external proof imports and black-box Ward hypotheses:} Version~1 imported the Haar chart theorem, derivative descent, and two-coordinate Ward identity from uncited external modules and quantified over an undefined structure \code{SU2CrossingPauliWardData}. Version~2 is $100\%$ self-contained: we prove the bijective chart theorem, $\mu_H^{\otimes 4}$-invariance of the compensated flows on all of $\SU^4$, and an unrestricted four-edge Ward identity for all $\Phi \in C^2(\SU^4)$ directly from first principles (Theorem~\ref{thm:ward}).
+\item \emph{Mismatch between title and proved Ward theorem:} Version~1 pulled back two-coordinate density derivatives $D_1 D_2 \rho_A(ra)$ without differentiating $\rho \circ r$ along the four-edge flows. Version~2 proves directly that $D_{4,1}^A D_{4,0}^A (\rho \circ r) = (X^L_{1,A} X^L_{0,A} \rho) \circ r$ via Theorem~\ref{thm:intertwining} and Theorem~\ref{thm:descent}, and proves the four-edge Ward identity directly on $\SU^4$ for all $\Phi \in C^2(\SU^4)$.
+\item \emph{Mislabeled Lie-theoretic terminology:} Version~1 called right-multiplication generators ``right-invariant''. Version~2 corrects this throughout: right multiplication $v \mapsto v \exp(tA)$ generates \emph{left-invariant} vector fields $X^L_A$ obeying $[X^L_{X_j}, X^L_{X_k}] = -\varepsilon_{jkl} X^L_{X_l}$, distinct from right-invariant fields $X^R_A$.
+\item \emph{Missing $\gamma(0)=I$ and $L^1$ hypotheses:} Version~2 explicitly imposes $\gamma(0)=I$ in general $C^1$ differential descent (Theorem~\ref{thm:descent}) and exhibits an exact rational counterexample (Witness~W4, defect $-12/25$) when $\gamma(0)\neq I$; Corollary~\ref{cor:l1-quotient} explicitly imposes $F \in L^1(\SU^2, \mu_H^{\otimes 2})$ (separately stating the Tonelli form for $F \ge 0$).
+\item \emph{Conflation of physical $1$-vertex gauge symmetry with extended $2$-parameter symmetry:} Version~2 constructs the three-tier factorization $\SU^4 \xrightarrow{\pi_{\mathrm{phys}}} \SU^3_{(v_0,v_1,h)} \xrightarrow{\mathrm{pr}_{1,2}} \SU^2_{(v_0,v_1)}$ with the missing third physical coordinate $h = a_4 a_3^{-1}$ (Theorem~\ref{thm:chart}), keeping $0$-based indexing consistent throughout.
+\item \emph{Resolution of the $C_q$--$C_{\mathrm{DHK}}$ comparison and two-petal Yang--Mills obstruction:} Version~1 left the comparison between $C_q$ and $C_{\mathrm{DHK}}$ open and suggested inserting quotient heat-kernel densities into the compensated Ward identity. Section~\ref{sec:obstruction} closes this question sharply and negatively: we prove the exact discrepancy formula in $(v_0, v_1, h)$, an outer-vertex gauge dichotomy (Theorem~\ref{thm:discrepancy}), the symplectic Haar lemma $\int_{\SU} g U g\, d\mu_H(g) = -\frac{1}{2} U^{-1}$ (Lemma~\ref{lem:symplectic-haar}), and the Orthogonal Collapse Theorem (Theorem~\ref{thm:orthogonal-collapse}), proving that $C_q$ collapses identically to $0=0$ on every single-product and two-petal Yang--Mills density while $C_{\mathrm{DHK}}$ collapses to $0$ on every quotient-factored density. Concrete non-vacuous rational witnesses (W1--W4, Section~\ref{sec:witnesses}) demonstrate every mechanism explicitly.
+\end{enumerate}
+
+\subsection{Distinct Contribution and Explicit Claim Boundary}
+This manuscript stands on its own distinct theorem package relative to its sibling $\SU$ records~\cite{eriksson2026ibp,eriksson2026ward,eriksson2026extgauge,eriksson2026skein,eriksson2026ym2d}: whereas~\cite{eriksson2026ibp} develops general polynomial Haar integration by parts and Casimir spectra on $\SU^E$ and~\cite{eriksson2026ward} studies two-coordinate singlet--triplet hierarchies, the present record treats the \emph{four-edge to two-coordinate crossing bridge}, constructs the exact three-tier gauge chart $(v_0, v_1, h, a_3)$, proves the unrestricted four-edge compensated-flow Ward identity on $\SU^4$, and proves the exact $C_q$--$C_{\mathrm{DHK}}$ outer-gauge dichotomy and orthogonal collapse obstruction.
+
+\begin{table}[htbp]
+\centering
+\caption{Claim ledger and formalization boundary for \texttt{ARR-2026-5V5K6T6DQT9J8SY6} (v2).}
+\label{tab:claim-ledger}
+\footnotesize
+\begin{tabular}{@{}p{5.5cm}p{2.3cm}p{6.2cm}@{}}
+\toprule
+\textbf{Mathematical result} & \textbf{Verification} & \textbf{Scope / formalization boundary} \\
+\midrule
+$\SU$ quaternion--matrix isomorphism, Pauli basis $X_k = \frac{i}{2}\sigma_k$, scaled Fierz law (Thms.~\ref{thm:model-iso}, \ref{thm:fierz-scaled}) & Analytic + Lean~4 (Thms.~1--8) + SymPy & Exact over any characteristic-$0$ field $F$; $2\times 2$ complex matrix isomorphism proved in Lean. \\
+Three-tier gauge chart $\Psi(a)=(v_0,v_1,h,a_3)$, bijection, gauge hierarchy (Thm.~\ref{thm:chart}(a--b)) & Analytic + Lean~4 (Thms.~9--11) + SymPy & Bijection, $G_{\mathrm{phys}}$ vs.\ $G_{\mathrm{ext}}$ invariance, and $W_4 = W_2 \circ r$ proved in Lean. \\
+Pushforward Haar laws $(\pi_{\mathrm{phys}})_*\mu_H^{\otimes 4} = \mu_H^{\otimes 3}$, $r_*\mu_H^{\otimes 4} = \mu_H^{\otimes 2}$, $L^1$ quotient integration (Thm.~\ref{thm:chart}(c), Cor.~\ref{cor:l1-quotient}) & Analytic (Fubini + Haar invariance) & Continuous Borel/Haar measure theory is proved analytically in the text; Lean checks the algebraic chart bijection and exact polynomial $S^3$ Haar cubature. \\
+Compensated flows $T_{0,t}^\gamma, T_{1,s}^\eta$: intertwining, commutation, group law, $\mu_H^{\otimes 4}$-invariance (Thm.~\ref{thm:intertwining}) & Analytic + Lean~4 (Thms.~12--14) + SymPy & Algebraic intertwining, commutation, group law, and $\SU^4$ closure in Lean; Borel $\mu_H^{\otimes 4}$-invariance via Fubini analytically. \\
+Left-invariant $C^1$ descent ($\gamma(0)=I$), jet descent, Counterexample~W4 (Thm.~\ref{thm:descent}) & Analytic + Lean~4 (Thms.~15--17) + SymPy & Dual-number / jet descent of $W_4$ and W4 counterexample ($-12/25$) in Lean; general $C^1$ manifold chain rule analytically. \\
+Unrestricted four-edge compensated \& DHK Ward identities on $C^2(\SU^4)$ (Thm.~\ref{thm:ward}) & Analytic + Lean~4 (Thms.~18--19, 29--31) + SymPy & General $C^2(\SU^4)$ dominated IBP proved analytically; Pauli closures and polynomial Ward witnesses W1, W2, single-product collapse proved in Lean. \\
+Exact $C_q - C_{\mathrm{DHK}}$ formula, outer-vertex gauge dichotomy, Witness~W3, geodesic law (Thm.~\ref{thm:discrepancy}) & Analytic + Lean~4 (Thms.~20--23, 32) + SymPy & Completely machine-checked in Lean over arbitrary char-$0$ fields and verified in SymPy. \\
+Symplectic Haar lemma $\int g U g\, d\mu_H = -\frac{1}{2}U^{-1}$ and Orthogonal Collapse / Two-Petal Obstruction (Lem.~\ref{lem:symplectic-haar}, Thm.~\ref{thm:orthogonal-collapse}) & Analytic + Lean~4 (Thms.~24--31) + SymPy & Exact $S^3$ degree-3 cubature proof of symplectic lemma and all three conditional collapses in Lean; general $L^1$ / heat-kernel convolution proved analytically. \\
+Four-face heat-kernel area derivative, arbitrary-cellulation or continuum Makeenko--Migdal & \textbf{Not claimed} & Explicitly outside scope; Theorem~\ref{thm:orthogonal-collapse} proves $C_q$ cannot supply the two-petal Makeenko--Migdal term. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Explicit \texorpdfstring{$\mathrm{SU}(2)$}{SU(2)} Model, Pauli Normalization, and Three-Tier Gauge Quotient}\label{sec:model}
+
+\subsection{Unit-Quaternion Matrix Model and Normalized Anti-Hermitian Pauli Basis}
+Let $S^3 = \{q = (q_0, q_1, q_2, q_3) \in \R^4 : \|q\|^2 = q_0^2 + q_1^2 + q_2^2 + q_3^2 = 1\}$ carry its unique normalized rotation-invariant surface measure $\mu_{S^3}$. Denote the standard Hermitian Pauli matrices by
+\[
+\sigma_1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+\sigma_2 = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad
+\sigma_3 = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad
+I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
+\]
+
+\begin{definition}[Explicit $\SU$ model, normalized trace, and Pauli basis]\label{def:model}
+Define the map $g : \R^4 \to M_2(\C)$ by
+\begin{equation}\label{eq:quat-mat}
+g(q_0, q_1, q_2, q_3) := q_0 I + i(q_1 \sigma_1 + q_2 \sigma_2 + q_3 \sigma_3)
+= \begin{pmatrix} q_0 + i q_3 & q_2 + i q_1 \\ -q_2 + i q_1 & q_0 - i q_3 \end{pmatrix}.
+\end{equation}
+The \emph{normalized fundamental trace} is $\trtwo(M) := \frac{1}{2}\Tr(M)$ (so $\trtwo(I) = 1$ and $\trtwo(g(q)) = q_0$). The \emph{canonical anti-Hermitian $\su$ basis} is
+\begin{equation}\label{eq:pauli-basis}
+X_k := \frac{i}{2}\sigma_k \in \su \qquad (k \in \{1, 2, 3\}),
+\end{equation}
+corresponding under~\eqref{eq:quat-mat} to $X_1 = g(0, \tfrac{1}{2}, 0, 0)$, $X_2 = g(0, 0, \tfrac{1}{2}, 0)$, and $X_3 = g(0, 0, 0, \tfrac{1}{2})$. For any scalar $\lambda \in \R$, write $X_k^{(\lambda)} := \lambda X_k$.
+\end{definition}
+
+\begin{theorem}[Algebra isomorphism, Pauli normalization, and $\SU$ Cayley--Hamilton]\label{thm:model-iso}
+Equip $\R^4$ with the associative bilinear product $p \star q$ defined by
+\begin{align*}
+(p \star q)_0 &= p_0 q_0 - p_1 q_1 - p_2 q_2 - p_3 q_3, &
+(p \star q)_1 &= p_0 q_1 + p_1 q_0 - p_2 q_3 + p_3 q_2, \\
+(p \star q)_2 &= p_0 q_2 + p_2 q_0 - p_3 q_1 + p_1 q_3, &
+(p \star q)_3 &= p_0 q_3 + p_3 q_0 - p_1 q_2 + p_2 q_1,
+\end{align*}
+and conjugation $\bar{q} = (q_0, -q_1, -q_2, -q_3)$. Then for all $p, q \in \R^4$:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $g(p \star q) = g(p) g(q)$, $g(\bar{q}) = g(q)^*$, $\det g(q) = \|q\|^2$, and $\trtwo(g(q)) = q_0$; hence $g|_{S^3} : S^3 \to \SU$ is a Lie group diffeomorphism pushing $\mu_{S^3}$ onto normalized bi-invariant Haar measure $\mu_H$ on $\SU$, with $g(q)^{-1} = g(\bar{q})$ on $S^3$.
+\item Every $U, V \in \SU$ satisfies $U + U^{-1} = 2\trtwo(U) I$, $\trtwo(U^{-1}) = \trtwo(U)$, and the trace--product identity
+\begin{equation}\label{eq:trace-product}
+\trtwo(UV) + \trtwo(U V^{-1}) = 2\,\trtwo(U)\,\trtwo(V).
+\end{equation}
+\item The basis~\eqref{eq:pauli-basis} satisfies $X_k^* = -X_k$, $X_k^2 = -\frac{1}{4} I$, $\trtwo(X_j X_k) = -\frac{1}{4}\delta_{jk}$, and the Lie brackets
+\begin{equation}\label{eq:pauli-brackets}
+[X_1, X_2] = -X_3, \qquad [X_2, X_3] = -X_1, \qquad [X_3, X_1] = -X_2
+\qquad \text{(i.e., } [X_j, X_k] = -\varepsilon_{jkl} X_l\text{)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Direct $2\times 2$ matrix expansion of~\eqref{eq:quat-mat} yields $g(p)g(q) = g(p \star q)$, $g(q)^* = g(\bar{q})$, $\det g(q) = (q_0^2 + q_3^2) + (q_2^2 + q_1^2) = \|q\|^2$, and $\trtwo(g(q)) = q_0$. Because $q \mapsto p \star q$ and $q \mapsto q \star p$ are orthogonal maps on $\R^4$ for $\|p\| = 1$, they preserve $\mu_{S^3}$; by uniqueness of normalized Haar measure on compact $\SU$, $g_* \mu_{S^3} = \mu_H$. Adding $g(q) + g(\bar{q}) = 2 q_0 I$ gives $U + U^{-1} = 2\trtwo(U) I$; multiplying on the left by $U$ (or by another $V$) and applying $\trtwo$ yields~\eqref{eq:trace-product}. Finally, $(\frac{i}{2}\sigma_k)^2 = -\frac{1}{4}\sigma_k^2 = -\frac{1}{4}I$ and $[\frac{i}{2}\sigma_1, \frac{i}{2}\sigma_2] = -\frac{1}{4}(2i\sigma_3) = -\frac{i}{2}\sigma_3 = -X_3$, with cyclic permutations. (Machine-checked over any characteristic-$0$ field in Lean Theorems~1--6.)
+\end{proof}
+
+\begin{remark}[Sign convention]
+Because $(i\sigma_1)(i\sigma_2) = -i\sigma_3$, the product $\star$ in Theorem~\ref{thm:model-iso} is opposite to the Hamilton quaternion basis $(\mathbf{i}, \mathbf{j}, \mathbf{k})$ (equivalently $\mathbf{i} = -i\sigma_1$, $\mathbf{j} = -i\sigma_2$, $\mathbf{k} = -i\sigma_3$), and consequently $[X_j, X_k] = -\varepsilon_{jkl} X_l$. Recording this sign explicitly removes all ambiguity when comparing left- and right-invariant vector fields in Section~\ref{sec:flows}.
+\end{remark}
+
+\subsection{Three-Tier Physical-to-Extended Gauge Factorization and Exact Haar Pushforward}
+Let $a = (a_1, a_2, a_3, a_4) \in \SU^4$ denote the four outgoing edge holonomies incident to a $4$-valent crossing vertex $v_c$, ordered cyclically, and let $\alpha, \beta \in \SU$ denote the fixed exterior arc holonomies connecting the outer endpoints of the two crossing petals.
+
+\begin{definition}[Crossing Wilson word, physical quotient, and extended quotient]\label{def:quotients}
+For all $\alpha, \beta \in \SU$ and $a = (a_1, a_2, a_3, a_4) \in \SU^4$, define:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item The \emph{four-edge crossing Wilson word} and \emph{two-coordinate crossing word}:
+\begin{equation}\label{eq:wilson-word}
+W_4^{\alpha,\beta}(a) := \trtwo\!\bigl(a_3^{-1} \beta a_2 a_4^{-1} \alpha a_1\bigr), \qquad
+W_2^{\beta,\alpha}(v_0, v_1) := \trtwo(\beta v_0 \alpha v_1).
+\end{equation}
+\item The \emph{full gauge-fixing chart} $\Psi : \SU^4 \to \SU^4$ and its inverse $\Psi^{-1} : \SU^4 \to \SU^4$:
+\begin{equation}\label{eq:psi-chart}
+\begin{aligned}
+\Psi(a) &:= \bigl(a_2 a_4^{-1},\; a_1 a_3^{-1},\; a_4 a_3^{-1},\; a_3\bigr) = (v_0, v_1, h, a_3), \\
+\Psi^{-1}(v_0, v_1, h, a_3) &:= \bigl(v_1 a_3,\; v_0 h a_3,\; a_3,\; h a_3\bigr).
+\end{aligned}
+\end{equation}
+\item The \emph{physical $1$-vertex gauge quotient} $\pi_{\mathrm{phys}} : \SU^4 \to \SU^3$ and the \emph{extended $2$-parameter quotient} $r : \SU^4 \to \SU^2$:
+\begin{equation}\label{eq:quotient-maps}
+\begin{aligned}
+\pi_{\mathrm{phys}}(a) &:= (v_0, v_1, h) = \bigl(a_2 a_4^{-1},\; a_1 a_3^{-1},\; a_4 a_3^{-1}\bigr), \\
+r(a) &:= (v_0, v_1) = \bigl(a_2 a_4^{-1},\; a_1 a_3^{-1}\bigr) = \mathrm{pr}_{1,2}(\pi_{\mathrm{phys}}(a)).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+The physical $1$-vertex gauge group $G_{\mathrm{phys}} = \SU$ acts on $\SU^4$ by $g \cdot_{\mathrm{phys}} a := (a_1 g, a_2 g, a_3 g, a_4 g)$, whereas the strictly larger extended $2$-parameter group $G_{\mathrm{ext}} = \SU \times \SU$ acts by $(g_0, g_1) \cdot_{\mathrm{ext}} a := (a_1 g_1, a_2 g_0, a_3 g_1, a_4 g_0)$.
+
+\begin{theorem}[Three-tier gauge factorization and exact Haar pushforwards]\label{thm:chart}
+Let $\mu_H^{\otimes k}$ denote normalized product Haar measure on $\SU^k$.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item[(a)] \emph{Bijection and Wilson descent:} $\Psi$ and $\Psi^{-1}$ are mutually inverse smooth diffeomorphisms of $\SU^4$, and $W_4^{\alpha,\beta}(a) = W_2^{\beta,\alpha}(r(a))$ for all $\alpha, \beta \in \SU$ and $a \in \SU^4$.
+\item[(b)] \emph{Gauge-invariance hierarchy:} $\pi_{\mathrm{phys}}$ is invariant under $G_{\mathrm{phys}}$ (and identifies $\SU^4 / G_{\mathrm{phys}} \cong \SU^3$), whereas $r = \mathrm{pr}_{1,2} \circ \pi_{\mathrm{phys}}$ is invariant under the strictly larger group $G_{\mathrm{ext}}$ (identifying $\SU^4 / G_{\mathrm{ext}} \cong \SU^2$), while the third physical coordinate $h = a_4 a_3^{-1}$ transforms nontrivially under $G_{\mathrm{ext}}$ via $h \mapsto a_4 g_0 g_1^{-1} a_3^{-1}$.
+\item[(c)] \emph{Exact Haar pushforwards:} $\Psi_* \mu_H^{\otimes 4} = \mu_H^{\otimes 4}$, $(\pi_{\mathrm{phys}})_* \mu_H^{\otimes 4} = \mu_H^{\otimes 3}$, and $r_* \mu_H^{\otimes 4} = \mu_H^{\otimes 2}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Direct cancellation gives $\Psi^{-1}(\Psi(a)) = (a_1 a_3^{-1} a_3, a_2 a_4^{-1} a_4 a_3^{-1} a_3, a_3, a_4 a_3^{-1} a_3) = a$ and $\Psi(\Psi^{-1}(v_0, v_1, h, a_3)) = (v_0 h a_3 a_3^{-1} h^{-1}, v_1 a_3 a_3^{-1}, h a_3 a_3^{-1}, a_3) = (v_0, v_1, h, a_3)$. Moving $a_3^{-1}$ to the right by trace cyclicity gives $W_4^{\alpha,\beta}(a) = \trtwo(\beta a_2 a_4^{-1} \alpha a_1 a_3^{-1}) = W_2^{\beta,\alpha}(r(a))$. (b) Cancellation of $g g^{-1} = I$ (resp.\ $g_0 g_0^{-1} = I$ and $g_1 g_1^{-1} = I$) yields invariance of $\pi_{\mathrm{phys}}$ under $G_{\mathrm{phys}}$ and of $r$ under $G_{\mathrm{ext}}$; setting $a = (I, I, I, I)$ gives $h \mapsto g_0 g_1^{-1} \neq I$ whenever $g_0 \neq g_1$. (c) Let $F : \SU^4 \to [0, \infty]$ be Borel measurable. Factor $\Psi$ as a sequence of triangular right-translations: fix $a_3$, substitute $a_4 = h a_3$ (preserving $\mu_H(da_4)$ by right-invariance), then fix $(a_3, a_4)$ and substitute $a_1 = v_1 a_3$ and $a_2 = v_0 a_4$ (preserving $\mu_H(da_1)$ and $\mu_H(da_2)$ by right-invariance). By Tonelli's theorem,
+\begin{align*}
+&\int_{\SU^4} F(\Psi(a))\, d\mu_H^{\otimes 4}(a) \\
+&\quad = \int_{\SU^2} \left( \int_{\SU^2} F(a_2 a_4^{-1}, a_1 a_3^{-1}, a_4 a_3^{-1}, a_3)\, d\mu_H(a_1)\, d\mu_H(a_2) \right) d\mu_H(a_4)\, d\mu_H(a_3) \\
+&\quad = \int_{\SU^2} \left( \int_{\SU^2} F(v_0, v_1, a_4 a_3^{-1}, a_3)\, d\mu_H(v_0)\, d\mu_H(v_1) \right) d\mu_H(a_4)\, d\mu_H(a_3) \\
+&\quad = \int_{\SU^4} F(v_0, v_1, h, a_3)\, d\mu_H^{\otimes 4}(v_0, v_1, h, a_3).
+\end{align*}
+Hence $\Psi_* \mu_H^{\otimes 4} = \mu_H^{\otimes 4}$. Since projection onto coordinates of a normalized product probability space preserves product measure, $(\pi_{\mathrm{phys}})_* \mu_H^{\otimes 4} = \mu_H^{\otimes 3}$ and $r_* \mu_H^{\otimes 4} = \mu_H^{\otimes 2}$.
+\end{proof}
+
+\begin{corollary}[$L^1$ quotient integration and Tonelli transfer]\label{cor:l1-quotient}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item[(a)] For every Borel measurable $F : \SU^2 \to [0, \infty]$, $\int_{\SU^4} F(r(a))\, d\mu_H^{\otimes 4}(a) = \int_{\SU^2} F(v)\, d\mu_H^{\otimes 2}(v)$ in $[0, \infty]$.
+\item[(b)] For every Borel measurable $F : \SU^2 \to \C$, one has $F \circ r \in L^1(\SU^4, \mu_H^{\otimes 4})$ if and only if $F \in L^1(\SU^2, \mu_H^{\otimes 2})$, and in that case
+\begin{equation}\label{eq:quotient-integral}
+\int_{\SU^4} F(r(a))\, d\mu_H^{\otimes 4}(a) = \int_{\SU^2} F(v_0, v_1)\, d\mu_H^{\otimes 2}(v_0, v_1).
+\end{equation}
+Analogous identities hold for $G \in L^1(\SU^3, \mu_H^{\otimes 3})$ pulled back along $\pi_{\mathrm{phys}}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Part~(a) is the standard change-of-variables identity for the pushforward measure $r_* \mu_H^{\otimes 4} = \mu_H^{\otimes 2}$ of Theorem~\ref{thm:chart}(c). Applying~(a) to $|F|$ establishes equivalence of $L^1$ membership, and splitting $F = (\Re F)_+ - (\Re F)_- + i(\Im F)_+ - i(\Im F)_-$ yields~\eqref{eq:quotient-integral}.
+\end{proof}
+
+\section{Gauge-Compensated Flows, Left-Invariant Generators, and Differential Descent}\label{sec:flows}
+
+\subsection{Compensated Four-Edge Flows and Unrestricted \texorpdfstring{$\mu_H^{\otimes 4}$}{Haar}-Invariance}
+To lift right multiplication $R_{0,t}^\gamma(v_0, v_1) := (v_0 \gamma(t), v_1)$ and $R_{1,s}^\eta(v_0, v_1) := (v_0, v_1 \eta(s))$ on $\SU^2$ back to $\SU^4$, the factor $\gamma(t)$ (resp.\ $\eta(s)$) must pass the return edge $a_4^{-1}$ (resp.\ $a_3^{-1}$).
+
+\begin{definition}[Gauge-compensated four-edge flows]\label{def:flows}
+For any $g \in \SU$ and $a = (a_1, a_2, a_3, a_4) \in \SU^4$, define
+\begin{equation}\label{eq:flows}
+T_0^g(a) := \bigl(a_1,\; a_2 (a_4^{-1} g a_4),\; a_3,\; a_4\bigr), \qquad
+T_1^g(a) := \bigl(a_1 (a_3^{-1} g a_3),\; a_2,\; a_3,\; a_4\bigr).
+\end{equation}
+For curves $\gamma, \eta : \R \to \SU$, write $T_{0,t}^\gamma := T_0^{\gamma(t)}$ and $T_{1,s}^\eta := T_1^{\eta(s)}$. For $A \in \su$, denote the one-parameter subgroup $\gamma_A(t) := \exp(t A) \in \SU$.
+\end{definition}
+
+\begin{theorem}[Intertwining, commutation, group law, and unrestricted four-edge Haar preservation]\label{thm:intertwining}
+For all $g, g', h \in \SU$ and all $a \in \SU^4$:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item[(a)] \emph{Intertwining:} $r(T_0^g(a)) = (v_0 g, v_1) = R_0^g(r(a))$ and $r(T_1^h(a)) = (v_0, v_1 h) = R_1^h(r(a))$, where $(v_0, v_1) = r(a)$.
+\item[(b)] \emph{Exact commutation and action laws:} $T_0^g \circ T_1^h = T_1^h \circ T_0^g$, $T_0^{g'} \circ T_0^g = T_0^{g g'}$, $T_1^{g'} \circ T_1^g = T_1^{g g'}$, and $T_0^I = T_1^I = \id_{\SU^4}$. In particular, $t \mapsto T_{0,t}^{\gamma_A}$ and $s \mapsto T_{1,s}^{\gamma_B}$ are commuting one-parameter diffeomorphism groups of $\SU^4$.
+\item[(c)] \emph{Unrestricted four-edge Haar preservation:} $(T_0^g)_* \mu_H^{\otimes 4} = \mu_H^{\otimes 4}$ and $(T_1^h)_* \mu_H^{\otimes 4} = \mu_H^{\otimes 4}$ on \emph{all} of $\SU^4$ (not merely on $r$-factored observables).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) In $r(T_0^g(a))$, the first coordinate is $a_2(a_4^{-1} g a_4) a_4^{-1} = (a_2 a_4^{-1}) g = v_0 g$, while $a_1, a_3$ are untouched; symmetrically for $T_1^h$. (b) $T_0^g$ modifies only $a_2$ using $a_4$, while $T_1^h$ modifies only $a_1$ using $a_3$, so they commute identically; for composition, $a_2(a_4^{-1} g a_4)(a_4^{-1} g' a_4) = a_2(a_4^{-1} g g' a_4)$. (c) Let $F : \SU^4 \to [0, \infty]$ be Borel measurable. For fixed $(a_1, a_3, a_4) \in \SU^3$, the group element $k := a_4^{-1} g a_4 \in \SU$ is independent of $a_2$. By right-invariance of $\mu_H$ on the $a_2$ factor and Tonelli's theorem,
+\begin{align*}
+\int_{\SU^4} F(T_0^g(a))\, d\mu_H^{\otimes 4}(a)
+&= \int_{\SU^3} \left(\int_{\SU} F(a_1, a_2 k, a_3, a_4)\, d\mu_H(a_2)\right) d\mu_H^{\otimes 3}(a_1, a_3, a_4) \\
+&= \int_{\SU^4} F(a)\, d\mu_H^{\otimes 4}(a).
+\end{align*}
+The same Fubini argument on the $a_1$ factor proves $(T_1^h)_* \mu_H^{\otimes 4} = \mu_H^{\otimes 4}$.
+\end{proof}
+
+\subsection{Left-Invariant Generators, Differential Descent, and Necessity of \texorpdfstring{$\gamma(0)=I$}{gamma(0)=I}}
+On any Lie group $G$, right multiplication $R_t^{\gamma_A}(v) = v \exp(tA)$ commutes with left translations $L_u(v) = uv$; its infinitesimal generator
+\[
+(X^L_A f)(v) := \left.\frac{d}{dt}\right|_{t=0} f\bigl(v \exp(tA)\bigr) \qquad (A \in \mathfrak{g},\; f \in C^1(G))
+\]
+is therefore a \emph{left-invariant} vector field (satisfying $[X^L_A, X^L_B] = X^L_{[A, B]}$, hence $[X^L_{X_j}, X^L_{X_k}] = -\varepsilon_{jkl} X^L_{X_l}$ by~\eqref{eq:pauli-brackets}). By contrast, left multiplication $v \mapsto \exp(tA) v$ generates the \emph{right-invariant} vector field $X^R_A$, obeying $[X^R_{X_j}, X^R_{X_k}] = +\varepsilon_{jkl} X^R_{X_l}$. (This corrects the terminology slip in Version~1.)
+
+On $\SU^2$ and $\SU^4$, we maintain consistent $0$-based coordinate indexing: write $X^L_{0,A}, X^L_{1,B}$ for the left-invariant derivatives acting on $v_0, v_1$ respectively, and define the \emph{literal four-edge compensated derivatives} on any $\Phi \in C^1(\SU^4)$ by
+\begin{equation}\label{eq:four-edge-derivs}
+(D_{4,0}^A \Phi)(a) := \left.\frac{d}{dt}\right|_{t=0} \Phi\bigl(T_{0,t}^{\gamma_A}(a)\bigr), \qquad
+(D_{4,1}^B \Phi)(a) := \left.\frac{d}{ds}\right|_{s=0} \Phi\bigl(T_{1,s}^{\gamma_B}(a)\bigr).
+\end{equation}
+For $\Phi \in C^2(\SU^4)$, Theorem~\ref{thm:intertwining}(b) yields $[D_{4,0}^A, D_{4,1}^B]\Phi = 0$.
+
+\begin{theorem}[General $C^1/C^2$ differential descent and necessity of $\gamma(0)=I$]\label{thm:descent}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item[(a)] \emph{General smooth descent:} Let $\gamma, \eta : \R \to \SU$ be $C^1$ curves with $\gamma(0) = \eta(0) = I$ and $\gamma'(0) = A$, $\eta'(0) = B \in \su$. For every $F \in C^1(\SU^2)$ and every $a \in \SU^4$,
+\begin{equation}\label{eq:descent-first}
+\left.\frac{d}{dt}\right|_{t=0} (F \circ r)\bigl(T_{0,t}^{\gamma}(a)\bigr) = (D_{4,0}^A (F \circ r))(a) = (X^L_{0,A} F)(r(a)),
+\end{equation}
+and analogously for $T_{1,s}^{\eta}$. If $F \in C^2(\SU^2)$, then
+\begin{equation}\label{eq:descent-mixed}
+\left.\frac{d}{ds}\right|_{s=0} \bigl(D_{4,0}^A (F \circ r)\bigr)\bigl(T_{1,s}^{\eta}(a)\bigr)
+= \bigl(D_{4,1}^B D_{4,0}^A (F \circ r)\bigr)(a) = (X^L_{1,B} X^L_{0,A} F)(r(a)).
+\end{equation}
+\item[(b)] \emph{Explicit Pauli specialization on $W_4^{\alpha,\beta}$:} For all $\alpha, \beta \in \SU$, $a \in \SU^4$ with $(v_0, v_1) = r(a)$, and all $A, B \in \su$ (in particular $A, B \in \{X_1, X_2, X_3\}$),
+\begin{equation}\label{eq:wilson-derivs}
+(D_{4,0}^A W_4^{\alpha,\beta})(a) = \trtwo(\beta v_0 A \alpha v_1), \qquad
+(D_{4,1}^B D_{4,0}^A W_4^{\alpha,\beta})(a) = \trtwo(\beta v_0 A \alpha v_1 B).
+\end{equation}
+\item[(c)] \emph{Necessity of $\gamma(0)=I$ (Witness~W4):} For the nonlinear observable $F(v_0, v_1) := (\trtwo(v_0))^2$ and the shifted curve $\tilde{\gamma}(t) := g_{\mathrm{base}} \exp(t X_1)$ with $g_{\mathrm{base}} = g(\tfrac{3}{5}, \tfrac{4}{5}, 0, 0) \in \SU$, at $a = (I, I, I, I)$ one has $(X^L_{0,X_1} F)(I, I) = 0$, whereas $\left.\frac{d}{dt}\right|_{t=0} (F \circ r)(T_{0,t}^{\tilde{\gamma}}(a)) = -\frac{12}{25} \neq 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By Theorem~\ref{thm:intertwining}(a), $(F \circ r)(T_{0,t}^{\gamma}(a)) = F(v_0 \gamma(t), v_1)$. Since $\gamma(0) = I$ and $\gamma'(0) = A$, the curve $t \mapsto v_0 \gamma(t)$ passes through $v_0$ at $t=0$ with the same tangent vector $v_0 A \in T_{v_0}\SU$ as $t \mapsto v_0 \exp(tA)$. By the chain rule on the manifold $\SU^2$, its derivative at $t=0$ equals $(X^L_{0,A} F)(v_0, v_1) = (X^L_{0,A} F)(r(a))$. For $F \in C^2(\SU^2)$, applying the same step to $G := X^L_{0,A} F \in C^1(\SU^2)$ along $T_{1,s}^{\eta}$ gives~\eqref{eq:descent-mixed}. (b) Since $W_4^{\alpha,\beta} = W_2^{\beta,\alpha} \circ r$ (Theorem~\ref{thm:chart}(a)) and $W_2^{\beta,\alpha}(v_0, v_1) = \trtwo(\beta v_0 \alpha v_1)$ is bilinear in the matrices $(v_0, v_1)$, differentiating $v_0 \mapsto v_0 \exp(tA)$ and $v_1 \mapsto v_1 \exp(sB)$ at $t=s=0$ yields~\eqref{eq:wilson-derivs}. (c) At $v_0 = I$, $\trtwo(\exp(t X_1)) = \cos(t/2) = 1 + O(t^2)$, so $\left.\frac{d}{dt}\right|_0 (\trtwo(\exp(tX_1)))^2 = 0$. For $g_{\mathrm{base}} = g(\tfrac{3}{5}, \tfrac{4}{5}, 0, 0)$, $\det g_{\mathrm{base}} = \frac{9+16}{25} = 1$, and $\trtwo(g_{\mathrm{base}}(I + t X_1 + O(t^2))) = \frac{3}{5} - \frac{2}{5} t + O(t^2)$; squaring gives $\frac{9}{25} - \frac{12}{25} t + O(t^2)$, whose derivative at $t=0$ is $-\frac{12}{25} \neq 0$. (Dual-number jet descent of $W_4$ and Witness~W4 are machine-checked in Lean Theorems~15--17.)
+\end{proof}
+
+\section{Pauli Trace--Skein Closure, Normalization Scaling, and Unrestricted Four-Edge Ward Identity}\label{sec:ward}
+
+\subsection{Explicit Resolutions, Scaled Fierz Closure, and Ordinary-Edge DHK Operator}
+\begin{definition}[Direct and reverse resolutions, compensated and DHK mixed operators]\label{def:operators}
+For all $\alpha, \beta \in \SU$ and $a = (a_1, a_2, a_3, a_4) \in \SU^4$ with $(v_0, v_1) = r(a)$, define the direct resolution and the two distinct reverse resolutions:
+\begin{align}
+W_{4,\mathrm{dir}}^{\alpha,\beta}(a) &:= W_4^{\alpha,\beta}(a) = \trtwo(\beta v_0 \alpha v_1), \label{eq:w4-dir}\\
+W_{q,\mathrm{rev}}^{\alpha,\beta}(a) &:= \trtwo(\beta v_0 v_1^{-1} \alpha^{-1}) = \trtwo\bigl(\beta a_2 a_4^{-1} a_3 a_1^{-1} \alpha^{-1}\bigr), \label{eq:wq-rev}\\
+W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta}(a) &:= \trtwo\bigl((a_3^{-1}\beta a_2)(a_4^{-1}\alpha a_1)^{-1}\bigr) = \trtwo\bigl(a_3^{-1} \beta a_2 a_1^{-1} \alpha^{-1} a_4\bigr). \label{eq:wdhk-rev}
+\end{align}
+Let $X^L_{a_1, A}, X^L_{a_2, A}$ denote ordinary-edge left-invariant differentiation ($a_1 \mapsto a_1 \exp(sA)$, $a_2 \mapsto a_2 \exp(tA)$). For any scale $\lambda \in \R$ ($X_k^{(\lambda)} = \lambda X_k$), define the second-order differential operators on $C^2(\SU^4)$,
+\begin{equation}\label{eq:diff-ops}
+\mathcal{L}_{4,q}^{(\lambda)} := \sum_{k=1}^3 D_{4,1}^{X_k^{(\lambda)}} D_{4,0}^{X_k^{(\lambda)}}, \qquad
+\mathcal{L}_{\mathrm{DHK}}^{(\lambda)} := \sum_{k=1}^3 X^L_{a_1, X_k^{(\lambda)}} X^L_{a_2, X_k^{(\lambda)}},
+\end{equation}
+and their pointwise actions on $W_4^{\alpha,\beta}$: $C_q^{(\lambda)}(a) := (\mathcal{L}_{4,q}^{(\lambda)} W_4^{\alpha,\beta})(a)$ and $C_{\mathrm{DHK}}^{(\lambda)}(a) := (\mathcal{L}_{\mathrm{DHK}}^{(\lambda)} W_4^{\alpha,\beta})(a)$, dropping the superscript when $\lambda = 1$ ($C_q := C_q^{(1)}$, $C_{\mathrm{DHK}} := C_{\mathrm{DHK}}^{(1)}$).
+\end{definition}
+
+\begin{theorem}[Scaled Pauli trace--skein closure and factorized forms]\label{thm:fierz-scaled}
+For all $U, V \in \SU$ and every $\lambda \in \R$,
+\begin{equation}\label{eq:fierz-universal}
+\sum_{k=1}^3 \trtwo\!\bigl(U X_k^{(\lambda)} V X_k^{(\lambda)}\bigr)
+= \lambda^2 \Bigl(-\tfrac{1}{4}\trtwo(UV) - \tfrac{1}{2}\trtwo(UV^{-1})\Bigr)
+= \lambda^2 \Bigl(\tfrac{1}{4}\trtwo(UV) - \trtwo(U)\trtwo(V)\Bigr).
+\end{equation}
+Consequently, for all $\alpha, \beta \in \SU$, $a \in \SU^4$ with $(v_0, v_1, h) = \pi_{\mathrm{phys}}(a)$, and every $\lambda \in \R$:
+\begin{align}
+C_q^{(\lambda)}(a)
+&= \lambda^2\!\left(-\tfrac{1}{4} W_{4,\mathrm{dir}}^{\alpha,\beta}(a) - \tfrac{1}{2} W_{q,\mathrm{rev}}^{\alpha,\beta}(a)\right)
+ = \lambda^2\!\left(\tfrac{1}{4} W_4^{\alpha,\beta}(a) - \trtwo(\beta v_0)\,\trtwo(\alpha v_1)\right), \label{eq:cq-closure}\\
+C_{\mathrm{DHK}}^{(\lambda)}(a)
+&= \lambda^2\!\left(-\tfrac{1}{4} W_{4,\mathrm{dir}}^{\alpha,\beta}(a) - \tfrac{1}{2} W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta}(a)\right)
+ = \lambda^2\!\left(\tfrac{1}{4} W_4^{\alpha,\beta}(a) - \trtwo(a_3^{-1}\beta a_2)\,\trtwo(a_4^{-1}\alpha a_1)\right). \label{eq:cdhk-closure}
+\end{align}
+In particular, $\lambda = 1$ ($X_k = \frac{i}{2}\sigma_k$, $\trtwo(X_k^2) = -\frac{1}{4}$) yields $(-1/4, -1/2)$, whereas $\lambda = \sqrt{2}$ yields $(-1/2, -1)$ and $\lambda = 2$ ($i\sigma_k$) yields $(-1, -2)$.
+\end{theorem}
+\begin{proof}
+The standard $2\times 2$ Pauli completeness relation $\sum_{k=1}^3 (\sigma_k)_{ab}(\sigma_k)_{cd} = 2\delta_{ad}\delta_{bc} - \delta_{ab}\delta_{cd}$ multiplied by $(i\lambda/2)^2 = -\lambda^2/4$ gives $\sum_{k=1}^3 \Tr(U X_k^{(\lambda)} V X_k^{(\lambda)}) = \lambda^2(-\frac{1}{2}\Tr(U)\Tr(V) + \frac{1}{4}\Tr(UV))$. Dividing by $2$ yields $\sum_k \trtwo(U X_k^{(\lambda)} V X_k^{(\lambda)}) = \lambda^2(\frac{1}{4}\trtwo(UV) - \trtwo(U)\trtwo(V))$. Substituting $\trtwo(U)\trtwo(V) = \frac{1}{2}\trtwo(UV) + \frac{1}{2}\trtwo(UV^{-1})$ from~\eqref{eq:trace-product} gives~\eqref{eq:fierz-universal}. Applying~\eqref{eq:fierz-universal} to $(U, V) = (\beta v_0, \alpha v_1)$ (using~\eqref{eq:wilson-derivs}) gives~\eqref{eq:cq-closure}, and applying it to $(U, V) = (a_3^{-1}\beta a_2, a_4^{-1}\alpha a_1)$ gives~\eqref{eq:cdhk-closure}. (Machine-checked in Lean Theorems~7--8 and 18--19.)
+\end{proof}
+
+\subsection{Self-Contained Unrestricted Four-Edge Ward Identity and Quotient Descent}
+Because $T_{0,t}^{\gamma_A}$ and $T_{1,s}^{\gamma_A}$ preserve $\mu_H^{\otimes 4}$ on \emph{all} of $\SU^4$ (Theorem~\ref{thm:intertwining}(c)) and $\SU^4$ is compact, every $\Phi \in C^2(\SU^4)$ automatically supplies uniform bounded majorants for dominated differentiation—eliminating all external black-box Ward-data structures from Version~1.
+
+\begin{theorem}[Self-contained unrestricted four-edge compensated-flow Ward identity and descent]\label{thm:ward}
+Let $\alpha, \beta \in \SU$ and $\Phi \in C^2(\SU^4)$.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item[(a)] \emph{Unrestricted four-edge compensated Ward identity:}
+\begin{equation}\label{eq:ward-unrestricted}
+\int_{\SU^4} \bigl(\mathcal{L}_{4,q} \Phi\bigr)(a)\, W_4^{\alpha,\beta}(a)\, d\mu_H^{\otimes 4}(a)
+= \int_{\SU^4} \Phi(a)\!\left(-\tfrac{1}{4} W_{4,\mathrm{dir}}^{\alpha,\beta}(a) - \tfrac{1}{2} W_{q,\mathrm{rev}}^{\alpha,\beta}(a)\right) d\mu_H^{\otimes 4}(a).
+\end{equation}
+\item[(b)] \emph{Quotient descent:} If $\Phi = \rho \circ r$ with $\rho \in C^2(\SU^2)$, then $(\mathcal{L}_{4,q}(\rho \circ r))(a) = \bigl(\sum_{k=1}^3 X^L_{1,X_k} X^L_{0,X_k} \rho\bigr)(r(a))$ by Theorem~\ref{thm:descent}(a), and Corollary~\ref{cor:l1-quotient} descends~\eqref{eq:ward-unrestricted} identically to the two-coordinate Ward identity on $\SU^2$:
+\begin{equation}\label{eq:ward-quotient}
+\begin{aligned}
+&\int_{\SU^2} \!\left(\sum_{k=1}^3 X^L_{1,X_k} X^L_{0,X_k} \rho(v)\right) W_2^{\beta,\alpha}(v)\, d\mu_H^{\otimes 2}(v) \\
+&\qquad = \int_{\SU^2} \rho(v)\!\left(-\tfrac{1}{4} W_2^{\beta,\alpha}(v) - \tfrac{1}{2} W_{2,\mathrm{rev}}^{\beta,\alpha}(v)\right) d\mu_H^{\otimes 2}(v),
+\end{aligned}
+\end{equation}
+where $W_{2,\mathrm{rev}}^{\beta,\alpha}(v_0, v_1) := \trtwo(\beta v_0 v_1^{-1}\alpha^{-1})$.
+\item[(c)] \emph{Parallel ordinary-edge DHK Ward identity:} By the same argument applied to $a_1 \mapsto a_1 \exp(s X_k)$ and $a_2 \mapsto a_2 \exp(t X_k)$, every $\Phi \in C^2(\SU^4)$ also satisfies
+\begin{equation}\label{eq:ward-dhk}
+\int_{\SU^4} \bigl(\mathcal{L}_{\mathrm{DHK}} \Phi\bigr)(a)\, W_4^{\alpha,\beta}(a)\, d\mu_H^{\otimes 4}(a)
+= \int_{\SU^4} \Phi(a)\!\left(-\tfrac{1}{4} W_{4,\mathrm{dir}}^{\alpha,\beta}(a) - \tfrac{1}{2} W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta}(a)\right) d\mu_H^{\otimes 4}(a).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First establish skew-symmetry of $D_{4,0}^A$ and $D_{4,1}^A$ on $C^1(\SU^4)$: for any $f, g \in C^1(\SU^4)$ and $A \in \su$, Theorem~\ref{thm:intertwining}(c) yields
+\[
+\int_{\SU^4} f\bigl(T_{0,t}^{\gamma_A}(a)\bigr)\, g\bigl(T_{0,t}^{\gamma_A}(a)\bigr)\, d\mu_H^{\otimes 4}(a)
+= \int_{\SU^4} f(a)\, g(a)\, d\mu_H^{\otimes 4}(a) \qquad (\forall t \in \R).
+\]
+Because $\SU^4$ is compact and $f, g \in C^1(\SU^4)$, the map $(t, a) \mapsto \frac{\partial}{\partial t}[(f g)(T_{0,t}^{\gamma_A}(a))]$ is continuous on $[-1, 1] \times \SU^4$ and hence uniformly bounded by a constant $M < \infty \in L^1(\mu_H^{\otimes 4})$. Differentiating under the integral sign at $t = 0$ by the dominated convergence theorem and applying the product rule yields
+\[
+\int_{\SU^4} (D_{4,0}^A f)(a)\, g(a)\, d\mu_H^{\otimes 4}(a) = -\int_{\SU^4} f(a)\, (D_{4,0}^A g)(a)\, d\mu_H^{\otimes 4}(a),
+\]
+and identically for $D_{4,1}^A$. Now take $\Phi \in C^2(\SU^4)$ and $A = X_k$: since $D_{4,0}^{X_k}\Phi \in C^1(\SU^4)$ and $W_4^{\alpha,\beta} \in C^\infty(\SU^4)$, two integrations by parts give
+\begin{align*}
+\int_{\SU^4} (D_{4,1}^{X_k} D_{4,0}^{X_k} \Phi)\, W_4^{\alpha,\beta}\, d\mu_H^{\otimes 4}
+&= -\int_{\SU^4} (D_{4,0}^{X_k} \Phi)\, (D_{4,1}^{X_k} W_4^{\alpha,\beta})\, d\mu_H^{\otimes 4} \\
+&= +\int_{\SU^4} \Phi\, (D_{4,0}^{X_k} D_{4,1}^{X_k} W_4^{\alpha,\beta})\, d\mu_H^{\otimes 4} \\
+&= \int_{\SU^4} \Phi\, (D_{4,1}^{X_k} D_{4,0}^{X_k} W_4^{\alpha,\beta})\, d\mu_H^{\otimes 4},
+\end{align*}
+using $[D_{4,0}^{X_k}, D_{4,1}^{X_k}] = 0$ (Theorem~\ref{thm:intertwining}(b)). Summing over $k \in \{1, 2, 3\}$ and substituting Theorem~\ref{thm:fierz-scaled}~\eqref{eq:cq-closure} at $\lambda = 1$ yields~\eqref{eq:ward-unrestricted}. Part~(b) follows directly from Theorem~\ref{thm:descent}(a) and Corollary~\ref{cor:l1-quotient}(b) (since all integrands are continuous on compact $\SU^2$, hence in $L^1$). Part~(c) uses right-invariance of $\mu_H$ on $a_1, a_2$ identically, substituting~\eqref{eq:cdhk-closure}.
+\end{proof}
+
+\section{The Exact \texorpdfstring{$\mathcal{C}_q$--$\mathcal{C}_{\mathrm{DHK}}$}{Cq-CDHK} Discrepancy, Outer-Vertex Gauge Dichotomy, and Orthogonal Collapse Obstruction}\label{sec:obstruction}
+
+We now completely resolve the open comparison problem from Version~1, showing that the third physical coordinate $h = a_4 a_3^{-1}$ governs an exact algebraic, gauge-theoretic, and probabilistic obstruction between $C_q$ and $C_{\mathrm{DHK}}$.
+
+\subsection{Exact Discrepancy Formula and Outer-Vertex Gauge Dichotomy}
+Under an \emph{outer-vertex gauge transformation} $(h_1, h_2, h_3, h_4) \in \SU^4$ acting at the four exterior endpoints of the crossing edges, the variables transform as
+\begin{equation}\label{eq:outer-gauge}
+a_i \longmapsto h_i a_i \quad (i = 1, 2, 3, 4), \qquad
+\beta \longmapsto h_3 \beta h_2^{-1}, \qquad
+\alpha \longmapsto h_4 \alpha h_1^{-1}.
+\end{equation}
+
+\begin{theorem}[Physical-coordinate discrepancy law and outer-vertex gauge dichotomy]\label{thm:discrepancy}
+Let $\alpha, \beta \in \SU$ and $a \in \SU^4$, with physical quotient coordinates $(v_0, v_1, h) = \pi_{\mathrm{phys}}(a) = (a_2 a_4^{-1}, a_1 a_3^{-1}, a_4 a_3^{-1})$.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item[(a)] \emph{Physical-coordinate representations:}
+\begin{align}
+W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta}(a) &= \trtwo\bigl(h \beta v_0 h v_1^{-1} \alpha^{-1}\bigr), \label{eq:wdhk-in-h}\\
+C_q(a) - C_{\mathrm{DHK}}(a)
+&= \trtwo(\beta v_0 h)\,\trtwo(\alpha v_1 h^{-1}) - \trtwo(\beta v_0)\,\trtwo(\alpha v_1) \nonumber\\
+&= -\tfrac{1}{2}\!\left(W_{q,\mathrm{rev}}^{\alpha,\beta}(a) - W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta}(a)\right). \label{eq:exact-discrepancy}
+\end{align}
+\item[(b)] \emph{Center coincidence and geodesic law:} Whenever $h \in \{\pm I\}$ (i.e., $a_4 = \pm a_3$), one has $W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta}(a) = W_{q,\mathrm{rev}}^{\alpha,\beta}(a)$ and $C_q(a) = C_{\mathrm{DHK}}(a)$. Conversely, along the geodesic $h(\theta) = \exp(\theta X_1) = g(\cos\frac{\theta}{2}, \sin\frac{\theta}{2}, 0, 0)$ at $\alpha = \beta = v_0 = v_1 = I$ (realized by $a = (I, h(\theta), I, h(\theta))$),
+\begin{equation}\label{eq:geodesic-law}
+C_q(a) = -\tfrac{3}{4}, \qquad C_{\mathrm{DHK}}(a) = \tfrac{1}{4} - \cos^2\!\bigl(\tfrac{\theta}{2}\bigr), \qquad C_q(a) - C_{\mathrm{DHK}}(a) = -\sin^2\!\bigl(\tfrac{\theta}{2}\bigr),
+\end{equation}
+attaining its extremal discrepancy $-1$ at $\theta = \pi$ ($h = i\sigma_1$, Witness~W3).
+\item[(c)] \emph{Outer-vertex gauge dichotomy:} Under~\eqref{eq:outer-gauge}, $W_4^{\alpha,\beta}$, $W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta}$, and $C_{\mathrm{DHK}}$ are strictly invariant for \emph{all} $(h_1, h_2, h_3, h_4) \in \SU^4$. By contrast, $W_{q,\mathrm{rev}}^{\alpha,\beta}$ transforms as
+\[
+W_{q,\mathrm{rev}}^{\alpha,\beta} \longmapsto \trtwo\!\bigl(h_4^{-1} h_3\, \beta a_2 a_4^{-1}\, (h_4^{-1} h_3)\, a_3 a_1^{-1}\alpha^{-1}\bigr),
+\]
+which leaves $W_{q,\mathrm{rev}}^{\alpha,\beta}$ and $C_q$ invariant for all $(\alpha, \beta, a)$ \emph{if and only if} $h_4^{-1} h_3 \in \{\pm I\}$ (outer endpoints $3$ and $4$ locked up to the center $\Z_2$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) From~\eqref{eq:psi-chart}, $a_2 = v_0 h a_3$, $a_1 = v_1 a_3$, and $a_4 = h a_3$. Hence $a_3^{-1}\beta a_2 = a_3^{-1}(\beta v_0 h)a_3$ and $a_4^{-1}\alpha a_1 = a_4^{-1}(\alpha v_1 h^{-1})a_4$, so trace cyclicity yields $\trtwo(a_3^{-1}\beta a_2) = \trtwo(\beta v_0 h)$ and $\trtwo(a_4^{-1}\alpha a_1) = \trtwo(\alpha v_1 h^{-1})$. Similarly, substituting $a_2 = v_0 h a_3$, $a_1^{-1} = a_3^{-1} v_1^{-1}$, and $a_4 = h a_3$ into~\eqref{eq:wdhk-rev} gives
+\[
+W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta}(a)
+= \trtwo(a_3^{-1} \beta v_0 h a_3 a_3^{-1} v_1^{-1} \alpha^{-1} h a_3)
+= \trtwo(h \beta v_0 h v_1^{-1} \alpha^{-1}).
+\]
+Subtracting~\eqref{eq:cdhk-closure} from~\eqref{eq:cq-closure} at $\lambda = 1$ yields~\eqref{eq:exact-discrepancy}. (b) If $h = \pm I$, then $h \beta v_0 h = (\pm I)^2 \beta v_0 = \beta v_0$, so~\eqref{eq:wdhk-in-h} equals~\eqref{eq:wq-rev}. At $\alpha = \beta = v_0 = v_1 = I$ and $h = g(c, s, 0, 0)$ ($c^2+s^2=1$), $W_4 = W_{q,\mathrm{rev}} = 1$, $W_{\mathrm{DHK},\mathrm{rev}} = \trtwo(h^2) = c^2 - s^2 = 2c^2 - 1$, giving $C_q = -\frac{3}{4}$, $C_{\mathrm{DHK}} = \frac{1}{4} - c^2$, and $C_q - C_{\mathrm{DHK}} = c^2 - 1 = -s^2$. (c) Under~\eqref{eq:outer-gauge}, the petal holonomies $u_1 := a_3^{-1}\beta a_2$ and $u_2 := a_4^{-1}\alpha a_1$ are strictly invariant, hence so are $W_4 = \trtwo(u_1 u_2)$, $W_{\mathrm{DHK},\mathrm{rev}} = \trtwo(u_1 u_2^{-1})$, and $C_{\mathrm{DHK}}$. Meanwhile, $\beta' a_2' (a_4')^{-1} a_3' (a_1')^{-1} (\alpha')^{-1} = h_3 \beta a_2 a_4^{-1} (h_4^{-1} h_3) a_3 a_1^{-1} \alpha^{-1} h_4^{-1}$, whose trace by cyclicity is $\trtwo((h_4^{-1} h_3) \beta a_2 a_4^{-1} (h_4^{-1} h_3) a_3 a_1^{-1} \alpha^{-1})$. If $k := h_4^{-1} h_3 \in \{\pm I\}$, the two $k$ factors cancel identically; conversely, setting $\alpha = \beta = a_i = I$ gives $\trtwo(k^2) = 2(\trtwo(k))^2 - 1 = 1 \iff \trtwo(k) = \pm 1 \iff k = \pm I$. (Machine-checked in Lean Theorems~20--23 and~32.)
+\end{proof}
+
+\subsection{Symplectic \texorpdfstring{$\mathrm{SU}(2)$}{SU(2)} Quadratic Haar Lemma and Orthogonal Collapse Theorem}
+The single algebraic engine governing all probabilistic comparisons between $C_q$ and $C_{\mathrm{DHK}}$ is the quadratic Haar average of the pseudoreal (symplectic) fundamental representation of $\SU$.
+
+\begin{lemma}[Symplectic $\SU$ quadratic Haar lemma]\label{lem:symplectic-haar}
+For every $U, V \in \SU$ (indeed, every $U = g(u), V = g(v)$ with $u, v \in \R^4$),
+\begin{equation}\label{eq:symplectic-haar}
+\int_{\SU} g U g\, d\mu_H(g) = -\frac{1}{2} U^{-1}, \qquad
+\int_{\SU} \trtwo(g U g V)\, d\mu_H(g) = -\frac{1}{2}\trtwo(U^{-1} V) = -\frac{1}{2}\trtwo(U V^{-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $g = g(q) = q_0 I + i\sum_{k=1}^3 q_k \sigma_k$ on $S^3$. By $O(4)$-symmetry of $\mu_{S^3}$, $\int_{S^3} q_\mu q_\nu\, d\mu_{S^3}(q) = \frac{1}{4}\delta_{\mu\nu}$ (since $\sum_{\mu=0}^3 q_\mu^2 = 1$). Expanding $g U g$ and integrating termwise yields
+\[
+\int_{\SU} g U g\, d\mu_H(g) = \frac{1}{4}\!\left(U - \sum_{k=1}^3 \sigma_k U \sigma_k\right).
+\]
+By Pauli completeness, $\sum_{k=1}^3 \sigma_k U \sigma_k = 2\Tr(U) I - U = 4\trtwo(U) I - U$. Substituting and applying Cayley--Hamilton $U + U^{-1} = 2\trtwo(U) I$ gives
+\[
+\int_{\SU} g U g\, d\mu_H(g) = \frac{1}{4}\bigl(2U - 4\trtwo(U)I\bigr) = \frac{1}{2} U - \trtwo(U)I = -\frac{1}{2} U^{-1}.
+\]
+Multiplying on the right by $V$, taking $\trtwo$, and noting $\trtwo(U^{-1}V) = \trtwo((U^{-1}V)^{-1}) = \trtwo(V^{-1}U) = \trtwo(UV^{-1})$ establishes~\eqref{eq:symplectic-haar}. Because the integrand is degree~$2$ in $q$, the $8$-vertex $16$-cell spherical $3$-design $\frac{1}{8}\sum_{k=0}^3 (f(e_k) + f(-e_k))$ evaluates~\eqref{eq:symplectic-haar} identically (machine-checked in Lean Theorems~24--25).
+\end{proof}
+
+\begin{theorem}[Orthogonal Collapse and Two-Petal Yang--Mills Obstruction]\label{thm:orthogonal-collapse}
+Fix $\alpha, \beta \in \SU$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item[(a)] \emph{Quotient-density collapse of $C_{\mathrm{DHK}}$:} For every $\rho \in L^1(\SU^2, \mu_H^{\otimes 2})$, the conditional expectation over the third physical coordinate $h = a_4 a_3^{-1}$ satisfies
+\begin{equation}\label{eq:collapse-dhk}
+\E_{\mu_H(dh)}\!\left[W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta} \mid (v_0, v_1)\right] = -\frac{1}{2} W_4^{\alpha,\beta}(v_0, v_1)
+\implies \int_{\SU^4} \rho(r(a))\, C_{\mathrm{DHK}}(a)\, d\mu_H^{\otimes 4}(a) = 0.
+\end{equation}
+\item[(b)] \emph{Single-product collapse of $C_q$:} For every $f \in L^1(\SU, \mu_H)$, setting $\rho(v_0, v_1) := f(\beta v_0 \alpha v_1)$ yields
+\begin{equation}\label{eq:collapse-single}
+\E_{\mu_H}\!\left[W_{q,\mathrm{rev}}^{\alpha,\beta} \mid \beta v_0 \alpha v_1 = w\right] = -\frac{1}{2}\trtwo(w)
+\implies \int_{\SU^4} f(\beta v_0 \alpha v_1)\, C_q(a)\, d\mu_H^{\otimes 4}(a) = 0.
+\end{equation}
+In particular, if $f \in C^2(\SU)$, both sides of the quotient-lifted Ward identity~\eqref{eq:ward-unrestricted}--\eqref{eq:ward-quotient} collapse identically to $0 = 0$.
+\item[(c)] \emph{Two-petal Yang--Mills obstruction:} Let $\rho_{\mathrm{YM}}(a) := f_1(a_3^{-1}\beta a_2)\, f_2(a_4^{-1}\alpha a_1)$ be any two-petal class density with $f_1, f_2 \in L^1(\SU, \mu_H)$ conjugation- and inversion-invariant ($f_k(g u g^{-1}) = f_k(u) = f_k(u^{-1})$), and let $c_k := \int_{\SU} \trtwo(u) f_k(u)\, d\mu_H(u)$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item[(i)] The pushforward density on $\SU^2$ is the single-product convolution $\bar{\rho}_{\mathrm{YM}}(v_0, v_1) := \int_{\SU} \rho_{\mathrm{YM}}(\Psi^{-1}(v_0, v_1, h, a_3))\, d\mu_H(h) = (f_1 * f_2)(\beta v_0 \alpha v_1)$;
+\item[(ii)] $\E_{\rho_{\mathrm{YM}}}[W_{q,\mathrm{rev}}^{\alpha,\beta}] = -\frac{1}{2}\E_{\rho_{\mathrm{YM}}}[W_4^{\alpha,\beta}] = -\frac{1}{2} c_1 c_2$, forcing $\E_{\rho_{\mathrm{YM}}}[C_q] = 0$ (both the unrestricted four-edge compensated Ward identity~\eqref{eq:ward-unrestricted} on $\rho_{\mathrm{YM}}$ and the quotient Ward identity~\eqref{eq:ward-quotient} on $\bar{\rho}_{\mathrm{YM}}$ collapse to $0 = 0$);
+\item[(iii)] By contrast, $\E_{\rho_{\mathrm{YM}}}[W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta}] = +\E_{\rho_{\mathrm{YM}}}[W_4^{\alpha,\beta}] = c_1 c_2$, yielding the nonzero Makeenko--Migdal expectation
+\begin{equation}\label{eq:ym-dhk-nonzero}
+\E_{\rho_{\mathrm{YM}}}[C_{\mathrm{DHK}}] = -\frac{3}{4}\,\E_{\rho_{\mathrm{YM}}}[W_4^{\alpha,\beta}] = -\frac{3}{4}\, c_1 c_2.
+\end{equation}
+In particular, for the $\SU$ heat-kernel measure $f_1 = p_{t_2}$, $f_2 = p_{t_4}$ ($t_2, t_4 > 0$), where $\int p_t(u)\trtwo(u)\, d\mu_H(u) = e^{-\frac{3}{4}t}$ (since the fundamental Casimir eigenvalue is $-\frac{3}{4}$) and $p_{t_2} * p_{t_4} = p_{t_2 + t_4}$, one obtains $\bar{\rho}_{\mathrm{YM}}(v_0, v_1) = p_{t_2+t_4}(\beta v_0 \alpha v_1)$, $\E_{\rho_{\mathrm{YM}}}[C_q] = 0$, and $\E_{\rho_{\mathrm{YM}}}[C_{\mathrm{DHK}}] = -\frac{3}{4} e^{-\frac{3}{4}(t_2+t_4)} \neq 0$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Pull back along $\pi_{\mathrm{phys}}$ via Theorem~\ref{thm:chart}(c) and integrate first over $h \sim \mu_H$ using~\eqref{eq:wdhk-in-h} and Lemma~\ref{lem:symplectic-haar} with $U = \beta v_0$, $V = v_1^{-1}\alpha^{-1}$:
+\begin{align*}
+\int_{\SU} W_{\mathrm{DHK},\mathrm{rev}}^{\alpha,\beta}(v_0, v_1, h)\, d\mu_H(h)
+&= -\frac{1}{2}\trtwo\bigl((\beta v_0)(v_1^{-1}\alpha^{-1})^{-1}\bigr) \\
+&= -\frac{1}{2}\trtwo(\beta v_0 \alpha v_1) = -\frac{1}{2} W_4^{\alpha,\beta}(v_0, v_1).
+\end{align*}
+Hence $\int_{\SU} C_{\mathrm{DHK}}(v_0, v_1, h)\, d\mu_H(h) = (-\frac{1}{4} - \frac{1}{2}(-\frac{1}{2})) W_4^{\alpha,\beta}(v_0, v_1) = 0$. Since $|\rho(v_0, v_1) C_{\mathrm{DHK}}| \le \frac{3}{4}|\rho(v_0, v_1)| \in L^1$, Fubini gives~\eqref{eq:collapse-dhk}.
+
+(b) Change variables on $\SU^2$ from $(v_0, v_1)$ to $(w, g) := (\beta v_0 \alpha v_1,\; (\alpha v_1)^{-1})$, which preserves $\mu_H^{\otimes 2}$ by bi-invariance and inversion invariance of $\mu_H$. Then $\beta v_0 = w g$, $v_1^{-1}\alpha^{-1} = g$, so $W_4 = \trtwo(w)$ and $W_{q,\mathrm{rev}} = \trtwo(w g^2)$. Integrating over $g \sim \mu_H$ by Lemma~\ref{lem:symplectic-haar} (with $U = I$, $V = w$) gives $\int_{\SU} \trtwo(w g^2)\, d\mu_H(g) = -\frac{1}{2}\trtwo(w)$, so $\int_{\SU} C_q\, d\mu_H(g) = 0$; Fubini yields~\eqref{eq:collapse-single}.
+
+(c) For~(i), recall from Theorem~\ref{thm:discrepancy}(a) that $a_3^{-1}\beta a_2$ is conjugate to $\beta v_0 h$ and $a_4^{-1}\alpha a_1$ is conjugate to $\alpha v_1 h^{-1} \sim h^{-1}\alpha v_1$. By conjugation invariance of $f_1, f_2$,
+\[
+\bar{\rho}_{\mathrm{YM}}(v_0, v_1) = \int_{\SU} f_1(\beta v_0 h)\, f_2(h^{-1}\alpha v_1)\, d\mu_H(h) = (f_1 * f_2)(\beta v_0 \alpha v_1),
+\]
+using the substitution $u = \beta v_0 h$ ($h^{-1}\alpha v_1 = u^{-1}(\beta v_0 \alpha v_1)$). For~(ii)--(iii), change variables on $\SU^4$ from $(a_1, a_2, a_3, a_4)$ to $(u_1, u_2, h, a_3) := (a_3^{-1}\beta a_2,\; a_4^{-1}\alpha a_1,\; a_4 a_3^{-1},\; a_3)$: fixing $(a_3, a_4)$ and right-translating $(a_1, a_2)$ shows $(u_1, u_2, h, a_3)$ are i.i.d.\ $\mu_H$. In these coordinates, $\rho_{\mathrm{YM}} = f_1(u_1) f_2(u_2)$, $W_4 = \trtwo(u_1 u_2)$, and $W_{\mathrm{DHK},\mathrm{rev}} = \trtwo(u_1 u_2^{-1})$ are all independent of $h$, whereas substituting $a_2 = \beta^{-1} a_3 u_1$, $a_1 = \alpha^{-1} a_4 u_2$ into~\eqref{eq:wq-rev} gives
+\[
+W_{q,\mathrm{rev}}^{\alpha,\beta} = \trtwo(a_3 u_1 a_4^{-1} a_3 u_2^{-1} a_4^{-1}) = \trtwo(h^{-1} u_1 h^{-1} u_2^{-1}).
+\]
+Integrating first over $h^{-1} \sim \mu_H$ by Lemma~\ref{lem:symplectic-haar} yields $\E[W_{q,\mathrm{rev}} \mid u_1, u_2] = -\frac{1}{2}\trtwo(u_1 u_2) = -\frac{1}{2} W_4$, hence $\E_{\rho_{\mathrm{YM}}}[C_q] = 0$. Meanwhile, because $f_k$ is a class function on $\SU$, the matrix integral $\int_{\SU} u\, f_k(u)\, d\mu_H(u)$ commutes with all of $\SU$ and therefore equals $c_k I$ by Schur's lemma (where $c_k = \int \trtwo(u) f_k(u)\, d\mu_H(u)$). Independence of $u_1, u_2$ and inversion invariance $f_2(u_2^{-1}) = f_2(u_2)$ then give $\E_{\rho_{\mathrm{YM}}}[W_4] = \trtwo((c_1 I)(c_2 I)) = c_1 c_2 = \E_{\rho_{\mathrm{YM}}}[W_{\mathrm{DHK},\mathrm{rev}}]$, whence $\E_{\rho_{\mathrm{YM}}}[C_{\mathrm{DHK}}] = (-\frac{1}{4} - \frac{1}{2}) c_1 c_2 = -\frac{3}{4} c_1 c_2$. (All algebraic conditional-collapse identities are machine-checked in Lean Theorems~26--28.)
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Orthogonal Collapse Matrix (Theorem~\ref{thm:orthogonal-collapse}): $C_q$ and $C_{\mathrm{DHK}}$ live on orthogonal families of densities.}
+\label{tab:orthogonal-collapse}
+\footnotesize
+\begin{tabular}{@{}p{5.8cm}p{4.1cm}p{4.3cm}@{}}
+\toprule
+\textbf{Density class on $\SU^4$} & \textbf{$\E[C_q]$ (Compensated)} & \textbf{$\E[C_{\mathrm{DHK}}]$ (Ordinary-Edge DHK)} \\
+\midrule
+Quotient-factored $\rho(v_0, v_1)$ (e.g.\ W1: $1 + \varepsilon\,\trtwo(\beta v_0)\trtwo(\alpha v_1)$) & Nonzero ($-\frac{3\varepsilon}{64}$ on W1) & $\equiv 0$ (collapsed by $h$-averaging) \\
+Single-product $f(\beta v_0 \alpha v_1)$ (incl.\ $\bar{\rho}_{\mathrm{YM}} = p_{t_2+t_4}(\beta v_0 \alpha v_1)$) & $\equiv 0$ (Ward collapses to $0=0$) & $\equiv 0$ (collapsed by $h$-averaging) \\
+Two-petal class $\rho_{\mathrm{YM}} = f_1(u_1) f_2(u_2)$ (e.g.\ W2, $p_{t_2}\otimes p_{t_4}$) & $\equiv 0$ (collapsed by $h^{-1}$-averaging) & Nonzero ($-\frac{3}{4} c_1 c_2 = -\frac{3}{4} e^{-\frac{3}{4}(t_2+t_4)}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact Non-Vacuous Rational Witnesses and Quantitative Benchmarks}\label{sec:witnesses}
+
+To demonstrate that Theorem~\ref{thm:ward} is strictly non-vacuous and to concretely verify every mechanism in Sections~\ref{sec:flows}--\ref{sec:obstruction}, we exhibit four exact rational witnesses (Table~\ref{tab:witnesses}), each independently certified in both standalone Lean~4.36.0 and our zero-float Python/SymPy suite.
+
+\begin{itemize}[leftmargin=1.8em,itemsep=3pt]
+\item \textbf{Witness~W1 (Non-vacuous compensated-flow Ward witness):} Fix $\varepsilon \in (-1, 1)$ and define the strictly positive smooth probability density on $\SU^2$,
+\[
+\rho_\varepsilon(v_0, v_1) := 1 + \varepsilon\,\trtwo(\beta v_0)\,\trtwo(\alpha v_1) > 0, \qquad \tilde{\rho}_\varepsilon := \rho_\varepsilon \circ r \in C^\infty(\SU^4).
+\]
+Writing $x = \beta v_0 = g(q)$ and $y = \alpha v_1 = g(p)$, one has $\E[\tilde{\rho}_\varepsilon] = 1$, $\E_{\rho_\varepsilon}[W_4] = \E_{\rho_\varepsilon}[W_{q,\mathrm{rev}}] = \frac{\varepsilon}{16}$, and $(\mathcal{L}_{4,q}\tilde{\rho}_\varepsilon)(a) = \varepsilon \sum_{k=1}^3 \trtwo(x X_k)\trtwo(y X_k) = \frac{\varepsilon}{4}(q_1 p_1 + q_2 p_2 + q_3 p_3)$. Integrating against $W_4 = q_0 p_0 - \sum_{k=1}^3 q_k p_k$ gives exact agreement of both sides of~\eqref{eq:ward-unrestricted}--\eqref{eq:ward-quotient},
+\begin{align*}
+\int_{\SU^4} (\mathcal{L}_{4,q}\tilde{\rho}_\varepsilon)\, W_4^{\alpha,\beta}\, d\mu_H^{\otimes 4}
+&= -\frac{3\varepsilon}{64}
+= \int_{\SU^4} \tilde{\rho}_\varepsilon\, C_q\, d\mu_H^{\otimes 4}, \\
+\int_{\SU^4} \tilde{\rho}_\varepsilon\, C_{\mathrm{DHK}}\, d\mu_H^{\otimes 4} &= 0.
+\end{align*}
+At $\varepsilon = \frac{1}{2}$, both Ward sides equal $-\frac{3}{128} \neq 0$ (Lean Theorem~29). By contrast, for the single-product density $\rho_{\mathrm{sp}}(v_0, v_1) = 1 + \varepsilon W_2^{\beta,\alpha}(v_0, v_1)$, both Ward sides equal $0$ (Lean Theorem~31).
+
+\item \textbf{Witness~W2 (Two-petal polynomial contrast witness):} Fix $\varepsilon_1, \varepsilon_2 \in (-1, 1)$ and set $\rho_{\mathrm{petal}}(a) := (1 + \varepsilon_1 \trtwo(u_1))(1 + \varepsilon_2 \trtwo(u_2)) > 0$ where $u_1 = a_3^{-1}\beta a_2$, $u_2 = a_4^{-1}\alpha a_1$. Here $c_k = \frac{\varepsilon_k}{4}$, giving $\E[W_4] = \E[W_{\mathrm{DHK},\mathrm{rev}}] = \frac{\varepsilon_1 \varepsilon_2}{16}$, $\E[W_{q,\mathrm{rev}}] = -\frac{\varepsilon_1 \varepsilon_2}{32}$, $\E_{\rho_{\mathrm{petal}}}[C_q] = 0$, and
+\[
+\int_{\SU^4} (\mathcal{L}_{\mathrm{DHK}}\rho_{\mathrm{petal}})\, W_4^{\alpha,\beta}\, d\mu_H^{\otimes 4}
+= -\frac{3\varepsilon_1\varepsilon_2}{64}
+= \int_{\SU^4} \rho_{\mathrm{petal}}\, C_{\mathrm{DHK}}\, d\mu_H^{\otimes 4}.
+\]
+At $\varepsilon_1 = \varepsilon_2 = \frac{1}{2}$, $\E[C_{\mathrm{DHK}}] = -\frac{3}{256} \neq 0$ while $\E[C_q] = 0$ (Lean Theorem~30).
+
+\item \textbf{Witness~W3 (Pointwise extremal discrepancy and outer-vertex gauge breaking):} At $\alpha = \beta = I$ and $a = (I, h, I, h)$ with $h = g(0, 1, 0, 0) = i\sigma_1 \in \SU$, one has $W_4 = W_{q,\mathrm{rev}} = 1$, $W_{\mathrm{DHK},\mathrm{rev}} = -1$, $C_q = -\frac{3}{4}$, $C_{\mathrm{DHK}} = +\frac{1}{4}$, and $C_q - C_{\mathrm{DHK}} = -1$. Under the outer-vertex gauge shift $h_3 = g(\tfrac{3}{5}, \tfrac{4}{5}, 0, 0)$, $h_1 = h_2 = h_4 = I$ applied to $\alpha = \beta = a_i = I$, both $W_4$ and $W_{\mathrm{DHK},\mathrm{rev}}$ stay identically $1$, whereas $W_{q,\mathrm{rev}}$ jumps from $1$ to $-\frac{7}{25}$ (exact shift $-\frac{32}{25}$; Lean Theorem~23).
+
+\item \textbf{Witness~W4 ($\gamma(0) \neq I$ nonlinear descent defect):} As proved in Theorem~\ref{thm:descent}(c), $F(v_0, v_1) = (\trtwo(v_0))^2$ at $v_0 = I$ has left-invariant derivative $0$ along $X_1$, whereas the shifted curve $g(\tfrac{3}{5}, \tfrac{4}{5}, 0, 0)\exp(t X_1)$ produces derivative $-\frac{12}{25} \neq 0$ (Lean Theorem~17).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of exact rational witnesses certified in Lean~4.36.0 and zero-float SymPy.}
+\label{tab:witnesses}
+\scriptsize
+\begin{tabular}{@{}p{1.2cm}p{4.1cm}p{2.9cm}p{1.3cm}p{3.4cm}p{1.2cm}@{}}
+\toprule
+\textbf{Witness} & \textbf{Configuration / density} & \textbf{Primary quantity} & \textbf{Value} & \textbf{Contrast quantity} & \textbf{Lean} \\
+\midrule
+W1 & $\rho_{1/2} = 1 + \frac{1}{2}\trtwo(\beta v_0)\trtwo(\alpha v_1)$ & Ward LHS $=$ RHS & $-3/128$ & $\E_{\rho_{1/2}}[C_{\mathrm{DHK}}] = 0$ & Thm.~29 \\
+W1-sp & $\rho_{\mathrm{sp}} = 1 + \varepsilon\,\trtwo(\beta v_0 \alpha v_1)$ & Ward LHS $=$ RHS & $0$ & $\E_{\rho_{\mathrm{sp}}}[C_{\mathrm{DHK}}] = 0$ & Thm.~31 \\
+W2 & $\rho_{\mathrm{petal}}$ ($\varepsilon_1 = \varepsilon_2 = \frac{1}{2}$) & DHK LHS $=$ RHS & $-3/256$ & $\E_{\rho_{\mathrm{petal}}}[C_q] = 0$ & Thm.~30 \\
+W3-disc & $\alpha=\beta=I$, $h = g(0,1,0,0)$ & $C_q - C_{\mathrm{DHK}}$ & $-1$ & $C_q=-\frac{3}{4},\, C_{\mathrm{DHK}}=\frac{1}{4}$ & Thm.~23, 32 \\
+W3-og & Outer gauge $h_3 = g(\tfrac{3}{5}, \tfrac{4}{5}, 0, 0)$ & $\Delta W_{q,\mathrm{rev}}$ & $-32/25$ & $\Delta W_4 = \Delta W_{\mathrm{DHK},\mathrm{rev}} = 0$ & Thm.~23 \\
+W4 & $F=(\trtwo v_0)^2$, $g_{\mathrm{base}}=g(\tfrac{3}{5},\tfrac{4}{5},0,0)$ & $\left.\frac{d}{dt}\right|_0 F(g_{\mathrm{base}}e^{tX_1})$ & $-12/25$ & $(X^L_{0,X_1} F)(I) = 0$ & Thm.~17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig1_orthogonal_collapse.pdf}
+\caption{Orthogonal Collapse Theorem (Theorem~\ref{thm:orthogonal-collapse}): (a) on the quotient-factored family $\rho_\varepsilon(v_0, v_1) = 1 + \varepsilon\,\trtwo(\beta v_0)\trtwo(\alpha v_1)$, the compensated Ward identity is strictly nontrivial ($-\frac{3\varepsilon}{64}$, Witness~W1 at $\varepsilon=\frac{1}{2}$), while $\E[C_{\mathrm{DHK}}] \equiv 0$; (b) on the two-petal heat-kernel measure $\rho_{\mathrm{YM}} = p_{t_2} \otimes p_{t_4}$, $\E[C_{\mathrm{DHK}}] = -\frac{3}{4} e^{-\frac{3}{4}(t_2+t_4)}$ is strictly nonzero while $\E[C_q] \equiv 0$.}
+\label{fig:collapse}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_discrepancy_and_gauge.pdf}
+\caption{Pointwise discrepancy and outer-vertex gauge dichotomy (Theorem~\ref{thm:discrepancy}): (a) along the geodesic $h(\theta) = \exp(\theta X_1)$ at $\alpha = \beta = v_0 = v_1 = I$, $C_q - C_{\mathrm{DHK}} = -\sin^2(\theta/2)$ vanishes precisely at the center $h \in \{\pm I\}$ ($\theta \in \{0, 2\pi\}$) and attains $-1$ at W3 ($\theta = \pi$), with Pythagorean rational sample points marked; (b) under outer-vertex gauge rotation $h_3(\phi) = \exp(\phi X_1)$, $h_4 = I$, $W_4$ and $W_{\mathrm{DHK},\mathrm{rev}}$ stay identically $1$ while $W_{q,\mathrm{rev}} = \cos\phi$ breaks gauge invariance outside the center $\Z_2$.}
+\label{fig:discrepancy}
+\end{figure}
+
+\section{Formal Verification Architecture and Reproducibility}\label{sec:verification}
+
+\subsection{Standalone Zero-Mathlib Lean~4.36.0 Development}
+All $32$ algebraic, Lie-theoretic, chart, flow, jet-descent, Fierz, discrepancy, outer-gauge, symplectic-Haar, conditional-collapse, and exact-witness theorems are formalized in a single standalone file \code{lean/Su2CrossingDescent.lean} depending \emph{exclusively} on \code{Init.Grind.Ring} (zero Mathlib, zero external repositories), compiled under Lean~4.36.0 (\code{leanprover/lean4:v4.36.0}) with \code{-DwarningAsError=true}, zero \code{sorry}, zero warnings, and zero \code{native\_decide}. The dedicated audit script \code{lean/AuditAxioms.lean} runs \code{\#print axioms} on all $32$ theorems and verifies that every declaration depends strictly on the standard logical foundations \code{[propext, Classical.choice, Quot.sound]}.
+
+Representative unabbreviated Lean~4 signatures (matching \code{lean/Su2CrossingDescent.lean} verbatim):
+\begin{scriptsize}
+\begin{verbatim}
+theorem su2_fierz_scaled [Field F] [IsCharP F 0] (lam : F) (U V : Quat F) :
+    pauliContractionScaled lam U V =
+      lam * lam * (-quarter * (Quat.mul U V).tr2 - half * (Quat.mul U V.conj).tr2) /\
+    pauliContractionScaled lam U V =
+      lam * lam * (quarter * (Quat.mul U V).tr2 - U.tr2 * V.tr2)
+
+theorem discrepancy_in_physical_coords [Field F] [IsCharP F 0]
+    (alpha beta : Quat F) (a : FourEdge F) (ha : a.IsSU2) :
+    WdhkRev alpha beta a =
+      (Quat.mul (Quat.mul (Quat.mul (piPhys a).2.2 beta)
+                          (Quat.mul (piPhys a).1 (piPhys a).2.2))
+                (Quat.mul (piPhys a).2.1.conj alpha.conj)).tr2 /\
+    opCq alpha beta a - opCdhk alpha beta a =
+      (Quat.mul (Quat.mul beta (piPhys a).1) (piPhys a).2.2).tr2 *
+      (Quat.mul (Quat.mul alpha (piPhys a).2.1) (piPhys a).2.2.conj).tr2 -
+      (Quat.mul beta (piPhys a).1).tr2 * (Quat.mul alpha (piPhys a).2.1).tr2 /\
+    opCq alpha beta a - opCdhk alpha beta a =
+      -half * (WqRev alpha beta a - WdhkRev alpha beta a)
+
+theorem symplectic_haar_lemma [Field F] [IsCharP F 0] (U V : Quat F) :
+    haarQuadQuat (fun g => Quat.mul (Quat.mul g U) g) = Quat.smul (-half) U.conj /\
+    haarQuad (fun g => (Quat.mul (Quat.mul (Quat.mul g U) g) V).tr2) =
+      -half * (Quat.mul U.conj V).tr2 /\
+    haarQuad (fun g => (Quat.mul (Quat.mul (Quat.mul g U) g) V).tr2) =
+      -half * (Quat.mul U V.conj).tr2
+\end{verbatim}
+\end{scriptsize}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete $1$-to-$1$ map of all $32$ audited Lean~4.36.0 theorems in \code{lean/Su2CrossingDescent.lean}.}
+\label{tab:lean-map}
+\footnotesize
+\begin{tabular}{@{}p{4.3cm}p{1.0cm}p{8.7cm}@{}}
+\toprule
+\textbf{Paper section / result} & \textbf{Count} & \textbf{Unabbreviated Lean~4 declaration names (\code{Su2CrossingDescent.*})} \\
+\midrule
+Sec.~\ref{sec:model}: $\SU$ matrix isomorphism, group laws, Cayley--Hamilton & 4 & \code{quat_toMat2_hom}, \code{quat_ring_laws}, \code{su2_group_laws}, \code{su2_trace_and_cayley_hamilton} \\
+Sec.~\ref{sec:model} \&~\ref{sec:ward}: Pauli basis, brackets, scaled Fierz closure & 4 & \code{pauli_normalization_and_orthogonality}, \code{pauli_lie_brackets}, \code{su2_fierz_scaled}, \code{su2_fierz_normalizations} \\
+Sec.~\ref{sec:model} \&~\ref{sec:flows}: Three-tier chart $\Psi$, gauge hierarchy, Wilson descent, flows & 6 & \code{psiChart_bijection}, \code{three_tier_gauge_hierarchy}, \code{wilson_word_descent}, \code{compensated_flow_intertwining}, \code{compensated_flow_commutation_and_group_law}, \code{compensated_flow_preserves_su2} \\
+Sec.~\ref{sec:flows}: Jet differential descent and $\gamma(0)\neq I$ Witness~W4 & 3 & \code{first_derivative_descent}, \code{mixed_derivative_descent}, \code{witness_W4_gamma0_necessity} \\
+Sec.~\ref{sec:ward} \&~\ref{sec:obstruction}: $C_q$/$C_{\mathrm{DHK}}$ closure, discrepancy, outer gauge, Witness~W3 & 6 & \code{opCq_pauli_closure}, \code{opCdhk_pauli_closure}, \code{discrepancy_in_physical_coords}, \code{discrepancy_vanishes_at_center}, \code{dhk_outer_vertex_gauge_invariant}, \code{witness_W3_discrepancy_and_outer_gauge_break} \\
+Sec.~\ref{sec:obstruction} \&~\ref{sec:witnesses}: $S^3$ cubature, symplectic Haar, collapse, W1--W2, geodesic law & 9 & \code{haarQuad_moment_axioms}, \code{symplectic_haar_lemma}, \code{orthogonal_collapse_Cdhk_given_quotient}, \code{orthogonal_collapse_Cq_given_single_product}, \code{two_petal_obstruction_Cq_collapse}, \code{witness_W1_compensated_ward}, \code{witness_W2_two_petal_contrast}, \code{witness_single_product_ward_collapse}, \code{geodesic_discrepancy_law} \\
+\midrule
+\textbf{Total audited theorems} & \textbf{32} & All $32$ verified in \code{AuditAxioms.lean} with axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Zero-Float Exact Python/SymPy Verification and Reproduction Commands}
+Independently of Lean~4, \code{src/exact_verify.py} verifies all $6$ suites (Pauli/Fierz scaling, chart/intertwining/W4, discrepancy/outer-gauge/W3, symplectic Haar/collapse, W1/W2/single-product Ward witnesses, and Pythagorean geodesic samples) using exact \code{sympy.Rational} and \code{fractions.Fraction} arithmetic only, and writes \code{data/exact_witnesses.json}. The AST auditor \code{src/ast_zero_float_audit.py} enforces zero floating-point literals, conversions, or numerical libraries across \code{src/exact_verify.py} and \code{tests/test_su2_crossing_descent.py} ($8/8$ \code{pytest -W error} tests pass). Complete reproduction from a fresh clone of the MIT repository (\url{https://github.com/lluiseriksson/su2-crossing-haar-descent-v2}, tag \code{v1.0.0}) runs via:
+\begin{scriptsize}
+\begin{verbatim}
+cd lean
+lean -DwarningAsError=true -o Su2CrossingDescent.olean Su2CrossingDescent.lean
+LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean > audit_axioms.log
+cd ..
+python src/ast_zero_float_audit.py && python src/exact_verify.py && pytest -W error -v
+\end{verbatim}
+\end{scriptsize}
+The same pipeline runs automatically in GitHub Actions CI (\code{.github/workflows/ci.yml}) on \code{main} and release tags.
+
+\section{Conclusion}
+Version~2 establishes a completely self-contained measure-theoretic, Lie-differential, and formally verified bridge between four-edge $\SU^4$ crossing configurations and the two-coordinate quotient $r(a) = (a_2 a_4^{-1}, a_1 a_3^{-1})$, while cleanly resolving the open operator-comparison question from Version~1. Separating physical $1$-vertex gauge symmetry ($\SU^4 / G_{\mathrm{phys}} \cong \SU^3_{(v_0,v_1,h)}$) from extended $2$-parameter symmetry ($\SU^4 / G_{\mathrm{ext}} \cong \SU^2_{(v_0,v_1)}$) reveals that the compensated flows $T_{0,t}^\gamma, T_{1,s}^\eta$ preserve $\mu_H^{\otimes 4}$ on all of $\SU^4$ and yield an unrestricted four-edge Ward identity with exact closure constants $(-1/4, -1/2)$ at $X_k = \frac{i}{2}\sigma_k$, yet the quotient reverse resolution $W_{q,\mathrm{rev}}$ breaks outer-vertex gauge invariance outside $h_4^{-1}h_3 \in \{\pm I\}$. Via the symplectic quadratic Haar identity $\int_{\SU} g U g\, d\mu_H(g) = -\frac{1}{2} U^{-1}$, $C_q$ and $C_{\mathrm{DHK}}$ obey an exact Orthogonal Collapse Theorem: $C_{\mathrm{DHK}}$ vanishes on every quotient-factored density $\rho(r(a))$, whereas $C_q$ collapses to $0=0$ on every single-product and two-petal Yang--Mills density (including $p_{t_2} \otimes p_{t_4}$), proving that preserving the third physical coordinate $h = a_4 a_3^{-1}$ is structurally indispensable for any local Makeenko--Migdal heat-kernel derivation.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

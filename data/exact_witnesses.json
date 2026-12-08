@@ -1,0 +1,139 @@
+{
+  "suite_1_pauli_and_fierz": {
+    "commutator_sign": "[X_j, X_k] = -eps_{jkl} X_l",
+    "lambda_1_coeffs": {
+      "direct": "-1/4",
+      "reverse": "-1/2"
+    },
+    "lambda_2_coeffs": {
+      "direct": "-1",
+      "reverse": "-2"
+    },
+    "pauli_trace_sq": "-1/4",
+    "scaled_fierz_coeffs": {
+      "direct": "-lam^2/4",
+      "reverse": "-lam^2/2"
+    }
+  },
+  "suite_2_chart_intertwining_and_descent": {
+    "W4_equals_W2_at_witness": "-209/270",
+    "W4_gamma0_counterexample": {
+      "d_left_invariant_at_I": "0",
+      "d_shifted_curve_at_0": "-12/25",
+      "g_base_quat": [
+        "3/5",
+        "4/5",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "suite_3_discrepancy_and_outer_gauge": {
+    "W3_maximal_discrepancy": {
+      "Cdhk": "1/4",
+      "Cq": "-3/4",
+      "Cq_minus_Cdhk": "-1",
+      "W4": "1",
+      "Wdhk_rev": "-1",
+      "Wq_rev": "1"
+    },
+    "W3_outer_gauge_break": {
+      "W4_before_after": [
+        "1",
+        "1"
+      ],
+      "Wdhk_rev_before_after": [
+        "1",
+        "1"
+      ],
+      "Wq_rev_before_after": [
+        "1",
+        "-7/25"
+      ],
+      "Wq_rev_shift": "-32/25",
+      "h3_quat": [
+        "3/5",
+        "4/5",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "suite_4_symplectic_haar_and_collapse": {
+    "E_Cdhk_given_v0_v1": "0",
+    "E_Cq_given_single_product": "0",
+    "E_Cq_given_two_petals": "0",
+    "symplectic_haar_lemma": "int_{SU(2)} g U g dmu_H(g) = -(1/2) U^{-1}"
+  },
+  "suite_5_witnesses_W1_W2_and_ward": {
+    "W1_compensated_ward": {
+      "E_Cdhk_on_W1": "0",
+      "eps_half_value": "-3/128",
+      "eps_symbolic_lhs": "-3*eps/64",
+      "eps_symbolic_rhs": "-3*eps/64"
+    },
+    "W1_single_product_collapse": {
+      "E_Cdhk": "0",
+      "ward_lhs": "0",
+      "ward_rhs": "0"
+    },
+    "W2_two_petal_contrast": {
+      "E_Cdhk": "-3*eps1*eps2/64",
+      "E_Cq": "0",
+      "E_W4": "eps1*eps2/16",
+      "E_Wdhk_rev": "eps1*eps2/16",
+      "E_Wq_rev": "-eps1*eps2/32",
+      "eps1_eps2_half_E_Cdhk": "-3/256",
+      "ward_dhk_lhs_matches_rhs": true
+    }
+  },
+  "suite_6_rational_geodesic_profile": {
+    "geodesic_rational_samples": [
+      {
+        "Cdhk": "-3/4",
+        "Cq": "-3/4",
+        "Cq_minus_Cdhk": "0",
+        "Wdhk_rev": "1",
+        "c": "1",
+        "label": "theta=0 (h=I)",
+        "s": "0"
+      },
+      {
+        "Cdhk": "-39/100",
+        "Cq": "-3/4",
+        "Cq_minus_Cdhk": "-9/25",
+        "Wdhk_rev": "7/25",
+        "c": "4/5",
+        "label": "pyth (4/5,3/5)",
+        "s": "3/5"
+      },
+      {
+        "Cdhk": "-11/100",
+        "Cq": "-3/4",
+        "Cq_minus_Cdhk": "-16/25",
+        "Wdhk_rev": "-7/25",
+        "c": "3/5",
+        "label": "pyth (3/5,4/5)",
+        "s": "4/5"
+      },
+      {
+        "Cdhk": "1/4",
+        "Cq": "-3/4",
+        "Cq_minus_Cdhk": "-1",
+        "Wdhk_rev": "-1",
+        "c": "0",
+        "label": "theta=pi (h=i*sigma_1)",
+        "s": "1"
+      },
+      {
+        "Cdhk": "-3/4",
+        "Cq": "-3/4",
+        "Cq_minus_Cdhk": "0",
+        "Wdhk_rev": "1",
+        "c": "-1",
+        "label": "theta=2pi (h=-I)",
+        "s": "0"
+      }
+    ]
+  }
+}
